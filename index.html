@@ -626,14 +626,19 @@ async function uploadFiles(files){
       if(e2) throw e2;
       const thumbUrl = sb.storage.from(BUCKET).getPublicUrl(thumbPath).data.publicUrl;
 
-      // Insert sin idx (asignado por DB)
-      const {data:inserted, error:e3} = await sb.from('cosmos_fotos')
-        .insert({ file:file.name, thumb_url:thumbUrl, full_url:fullUrl, obra_id:activeObra||null, is_upload:true })
-        .select('*, cosmos_obras(*)')
-        .single();
+      // Insert sin idx (asignado por DB) — return=minimal evita PGRST102
+      const {error:e3} = await sb.from('cosmos_fotos')
+        .insert({ file:file.name, thumb_url:thumbUrl, full_url:fullUrl, obra_id:activeObra||null, is_upload:true });
       if(e3) throw e3;
 
-      // Push optimista (realtime deduplicará)
+      // Readback separado (GET con embed sí funciona en esta instancia)
+      const {data:inserted, error:e4} = await sb.from('cosmos_fotos')
+        .select('*, cosmos_obras(*)')
+        .eq('full_url', fullUrl)
+        .single();
+      if(e4) throw e4;
+
+      // Push optimista deduplicado (realtime puede llegar antes o después)
       if(!fotos.find(f=>f.id===inserted.id)){
         fotos.push(inserted);
         fotos.sort((a,b)=>a.idx-b.idx);
@@ -646,8 +651,10 @@ async function uploadFiles(files){
         const toDelete = [fullPath, thumbPath].filter(Boolean);
         sb.storage.from(BUCKET).remove(toDelete).catch(()=>{});
       }
-      upText.textContent = `Error en foto ${i+1}: ${err.message||String(err)}. Continuando…`;
-      await new Promise(r=>setTimeout(r,1800));
+      // MENOR #1: error más visible (3.5s en vez de 1.8s)
+      upText.textContent = `⚠ Error foto ${i+1}/${arr.length}: ${err.message||String(err)}`;
+      upFill.style.width = '0%';
+      await new Promise(r=>setTimeout(r,3500));
     }
   }
 
@@ -1055,12 +1062,13 @@ async function downloadZip(obra, fs){
   upText.textContent='Preparando ZIP…';
 
   const zip = new JSZip();
-  let done=0;
+  let done=0, failed=0;
 
   for(const foto of fs){
     const obraName = obra ? obra.name : (obraById(foto.obra_id)?.name||'obra');
     const src = foto.full_url || foto.thumb_url || (foto.file?`thumbs/${String(foto.idx).padStart(3,'0')}.webp`:null);
     if(!src){ done++; continue; }
+    let ok = false;
     try{
       const res = await fetch(src);
       if(!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1069,10 +1077,12 @@ async function downloadZip(obra, fs){
       const safeName = obraName.replace(/[^a-z0-9_\-]/gi,'_');
       const filename = `${safeName}_foto${String(foto.idx).padStart(3,'0')}.${ext}`;
       zip.file(filename, blob);
+      ok = true;
     }catch(e){
       // Continuar con la siguiente foto
     }
     done++;
+    if(!ok) failed++;
     upFill.style.width=`${Math.round((done/fs.length)*100)}%`;
     upText.textContent=`ZIP: ${done}/${fs.length}…`;
   }
@@ -1082,7 +1092,12 @@ async function downloadZip(obra, fs){
   a.href = URL.createObjectURL(zipBlob);
   a.download = `cosmos-${obra?obra.name.replace(/[^a-z0-9_\-]/gi,'_'):'todas'}-${new Date().toISOString().slice(0,10)}.zip`;
   a.click();
-  up.classList.remove('show');
+
+  const okCount = done - failed;
+  upText.textContent = failed > 0
+    ? `ZIP listo: ${okCount} de ${fs.length} fotos — ${failed} no se pudo${failed>1?'ieron':''} descargar`
+    : `ZIP listo: ${okCount} foto${okCount!==1?'s':''} ✓`;
+  setTimeout(()=>up.classList.remove('show'), failed>0 ? 5000 : 2500);
 }
 
 /* ====================================================
