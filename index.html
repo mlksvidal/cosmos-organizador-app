@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" dir="ltr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -11,194 +11,1278 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Fotos COSMOS" />
+<noscript>Esta app requiere JavaScript para funcionar.</noscript>
 <style>
-  :root{ --cobalt:#2820C9; --teal:#11B5A0; --coral:#EA2A41; --bg:#0F1023; --panel:#1A1B36; --line:rgba(124,92,255,.22); --txt:#E9EAF2; --mute:#8A8DA8; }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);overscroll-behavior-y:none}
+:root{
+  --cobalt:#2820C9;--teal:#11B5A0;--coral:#EA2A41;
+  --bg:#0F1023;--panel:#1A1B36;--line:rgba(124,92,255,.22);
+  --txt:#E9EAF2;--mute:#8A8DA8;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);overscroll-behavior-y:none}
 
-  header{position:sticky;top:0;z-index:30;background:rgba(15,16,35,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  header h1{font-size:16px;margin:0;font-weight:800}
-  .sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
-  .sync .d{width:9px;height:9px;border-radius:50%;background:var(--mute);transition:.3s}
-  .sync.ok .d{background:#34D399}.sync.saving .d{background:#FBBF24}.sync.off .d{background:var(--coral)}
-  .prog{font-size:13px;color:var(--mute)} .prog b{color:var(--teal)}
-  .btn{border:none;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
-  .btn-p{background:var(--teal);color:#04201c}.btn-p:active{transform:scale(.96)}
-  .btn-x{background:transparent;color:var(--mute);font-size:12px;font-weight:600;cursor:pointer;border:none}
+/* HEADER */
+header{position:sticky;top:0;z-index:30;background:rgba(15,16,35,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:800}
+.sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.sync .d{width:9px;height:9px;border-radius:50%;background:var(--mute);transition:.3s}
+.sync.ok .d{background:#34D399}.sync.saving .d{background:#FBBF24}.sync.off .d{background:var(--coral)}
+.prog{font-size:13px;color:var(--mute)}.prog b{color:var(--teal)}
+.btn{border:none;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.btn-p{background:var(--teal);color:#04201c}.btn-p:active{transform:scale(.96)}
+.btn-s{background:var(--cobalt);color:#fff}.btn-s:active{transform:scale(.96)}
+.btn-danger{background:rgba(234,42,65,.15);color:var(--coral)}
+.btn-x{background:transparent;color:var(--mute);font-size:12px;font-weight:600;cursor:pointer;border:none;padding:6px;min-height:44px;display:inline-flex;align-items:center}
+.hdr-actions{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
 
-  .obras{position:sticky;top:54px;z-index:25;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .obras .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);font-weight:700}
-  .opill{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:30px;cursor:pointer;font-size:14px;font-weight:700;border:2px solid var(--line);background:var(--bg);transition:.15s}
-  .opill.active{border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.3)}
-  .opill .c{font-size:12px;opacity:.85;font-weight:600}
-  .opill .x{opacity:.45;font-weight:800;font-size:13px;padding:0 2px}
-  .newobra{display:flex;align-items:center;border:2px dashed var(--line);border-radius:30px;overflow:hidden}
-  .newobra input{border:none;background:transparent;color:var(--txt);padding:9px 14px;font-size:15px;width:150px;outline:none}
-  .newobra button{border:none;background:var(--cobalt);color:#fff;font-size:18px;font-weight:800;padding:0 16px;align-self:stretch;cursor:pointer}
+/* UPLOAD INPUT hidden */
+#file-input{display:none}
 
-  .status{padding:13px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;line-height:1.4}
-  .status .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
-  .status .big{font-weight:800}
-  .status.empty-state{color:var(--mute)}
-  .toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);cursor:pointer;user-select:none}
-  .toggle input{width:18px;height:18px;accent-color:var(--teal)}
+/* OBRAS */
+.obras{position:sticky;top:54px;z-index:25;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.obras .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);font-weight:700}
+.opill{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:30px;cursor:pointer;font-size:14px;font-weight:700;border:2px solid var(--line);background:var(--bg);transition:.15s;min-height:44px}
+.opill.active{border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.opill .c{font-size:12px;opacity:.85;font-weight:600}
+.opill .x{opacity:.45;font-weight:800;font-size:13px;padding:0 2px}
+.newobra{display:flex;align-items:center;border:2px dashed var(--line);border-radius:30px;overflow:hidden}
+.newobra input{border:none;background:transparent;color:var(--txt);padding:9px 14px;font-size:16px;width:150px;outline:none}
+.newobra button{border:none;background:var(--cobalt);color:#fff;font-size:18px;font-weight:800;padding:0 16px;align-self:stretch;cursor:pointer;min-height:44px}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:6px 16px calc(80px + env(safe-area-inset-bottom))}
-  .card{position:relative;border-radius:13px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--panel);transition:transform .1s}
-  .card:active{transform:scale(.97)}
-  .card img{width:100%;height:100%;object-fit:cover;display:block}
-  .card .num{position:absolute;top:6px;left:6px;background:rgba(15,16,35,.7);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px;font-weight:600}
-  .card .veil{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#fff;font-weight:800;text-align:center;padding:6px}
-  .card.on .veil{display:flex}
-  .card .veil .ck{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:22px;border:2.5px solid #fff}
-  .card .veil .nm{font-size:12.5px;line-height:1.15;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-  .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:70px 20px;font-size:15px;line-height:1.6}
+/* TOOLBAR (search + filters) */
+.toolbar{padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);border-bottom:1px solid var(--line)}
+.search-wrap{position:relative;flex:1;min-width:180px}
+.search-wrap input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:9px 36px 9px 14px;font-size:16px;outline:none}
+.search-wrap input:focus{border-color:var(--teal)}
+.search-wrap .clear-search{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mute);cursor:pointer;font-size:16px;padding:2px;display:none}
+.search-wrap input:not(:placeholder-shown) + .clear-search{display:block}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--mute);transition:.12s;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.fchip.active{border-color:var(--teal);color:var(--teal);background:rgba(17,181,160,.1)}
 
-  dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:0;max-width:560px;width:92vw}
-  dialog::backdrop{background:rgba(7,8,26,.7)}
-  .dlg-h{padding:16px 20px;border-bottom:1px solid var(--line);font-weight:800;display:flex;justify-content:space-between;align-items:center}
-  .dlg-b{padding:18px 20px;max-height:62vh;overflow:auto}
-  textarea{width:100%;min-height:260px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.5}
+/* STATUS */
+.status{padding:11px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;line-height:1.4}
+.status .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.status .big{font-weight:800}
+.status.empty-state{color:var(--mute)}
+.toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);cursor:pointer;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--teal)}
+.result-count{font-size:12px;color:var(--mute);padding:4px 16px 2px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:6px 16px calc(80px + env(safe-area-inset-bottom))}
+.card{position:relative;border-radius:13px;overflow:hidden;aspect-ratio:4/3;background:var(--panel)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .num{position:absolute;top:6px;left:6px;background:rgba(15,16,35,.7);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px;font-weight:600;z-index:2}
+.card .veil{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#fff;font-weight:800;text-align:center;padding:6px}
+.card.on .veil{display:flex}
+.card .veil .ck{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:22px;border:2.5px solid #fff}
+.card .veil .nm{font-size:12.5px;line-height:1.15;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+/* tap area = full card; zoom btn = corner */
+.card-tap{position:absolute;inset:0;cursor:pointer;z-index:2;transition:transform .1s}
+.card-tap:active{transform:scale(.97)}
+.card .zoom-btn{position:absolute;bottom:6px;right:6px;z-index:4;background:rgba(15,16,35,.7);border:none;color:#fff;font-size:13px;width:32px;height:32px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.12s}
+.card .zoom-btn:hover{background:rgba(15,16,35,.9)}
+.card .desc-badge{position:absolute;top:6px;right:6px;z-index:4;font-size:13px;pointer-events:none}
+.card.uploading{opacity:.7}
+.card.uploading::after{content:'';position:absolute;inset:0;background:rgba(40,32,201,.25);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:70px 20px;font-size:15px;line-height:1.6}
+
+/* MULTI-SELECT */
+.card.sel-mode .card-tap{cursor:default}
+.card .sel-check{position:absolute;top:8px;right:8px;z-index:5;width:26px;height:26px;border-radius:50%;background:rgba(15,16,35,.75);border:2px solid rgba(255,255,255,.5);display:none;align-items:center;justify-content:center;font-size:14px;color:#fff;pointer-events:none}
+.sel-mode .card .sel-check{display:flex}
+.card.selected .sel-check{background:var(--teal);border-color:var(--teal)}
+.card.selected .sel-check::after{content:'✓'}
+.sel-bar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px;flex-wrap:wrap}
+.sel-bar.show{display:flex}
+.sel-bar .sel-count{font-size:14px;font-weight:700;flex:1}
+.sel-obra-menu{position:absolute;bottom:calc(100% + 8px);left:16px;right:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:none;flex-wrap:wrap;gap:8px;z-index:41;max-height:220px;overflow-y:auto}
+.sel-obra-menu.show{display:flex}
+.sel-obra-chip{padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--txt);min-height:44px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sel-obra-chip:hover{border-color:var(--teal)}
+
+/* UPLOAD PROGRESS */
+.upload-progress{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 16px);left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-size:13px;color:var(--txt);z-index:50;display:none;text-align:center;min-width:200px;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.upload-progress.show{display:block}
+.upload-progress .up-bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.upload-progress .up-fill{height:100%;background:var(--teal);transition:width .3s;width:0}
+
+/* UNDO TOAST */
+.undo-toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 16px);left:50%;transform:translateX(-50%);background:#2d2f50;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--txt);z-index:55;display:flex;align-items:center;gap:10px;min-width:200px;max-width:90vw;box-shadow:0 8px 32px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.undo-toast.show{opacity:1;pointer-events:all}
+.undo-toast .undo-msg{flex:1}
+.undo-toast .undo-btn{background:var(--teal);color:#04201c;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;min-height:36px}
+
+/* LIGHTBOX */
+.lb-overlay{position:fixed;inset:0;z-index:100;background:rgba(7,8,26,.92);display:flex;flex-direction:column;align-items:stretch;opacity:0;pointer-events:none;transition:opacity .2s}
+.lb-overlay.open{opacity:1;pointer-events:all}
+.lb-header{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px 12px;flex-shrink:0;background:rgba(15,16,35,.85)}
+.lb-header .lb-info{flex:1;font-size:13px;color:var(--mute)}
+.lb-header .lb-info b{color:var(--txt);font-size:15px}
+.lb-img-wrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;touch-action:pan-y;min-height:0}
+.lb-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,16,35,.7);border:none;color:#fff;font-size:22px;width:44px;height:44px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.12s;z-index:2}
+.lb-nav:hover{background:rgba(15,16,35,.95)}
+.lb-nav.prev{left:10px}.lb-nav.next{right:10px}
+.lb-footer{padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(15,16,35,.85);flex-shrink:0;overflow-y:auto;max-height:55vh}
+/* Chips de obra en lightbox */
+.lb-obra-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.lb-obra-chip{padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--txt);transition:.12s;min-height:40px;display:inline-flex;align-items:center;gap:5px}
+.lb-obra-chip .chip-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.lb-obra-chip.active{border-color:transparent;color:#fff}
+.lb-obra-chip.unclassified{color:var(--mute)}
+.lb-obra-chip.unclassified.active{background:rgba(138,141,168,.2);border-color:var(--mute);color:var(--mute)}
+.lb-actions{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.lb-desc-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-bottom:6px}
+.lb-desc{width:100%;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:system-ui,sans-serif;font-size:16px;line-height:1.4;resize:none;min-height:64px;outline:none}
+.lb-desc:focus{border-color:var(--teal)}
+.lb-desc-status{font-size:11px;color:var(--mute);text-align:right;margin-top:4px;min-height:14px}
+
+/* DIALOGS */
+dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:0;max-width:560px;width:92vw}
+dialog::backdrop{background:rgba(7,8,26,.7)}
+.dlg-h{padding:16px 20px;border-bottom:1px solid var(--line);font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.dlg-b{padding:18px 20px;max-height:62vh;overflow:auto}
+textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.5;resize:vertical}
+.dlg-actions{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<a href="#grid" style="position:absolute;left:-9999px;top:4px;padding:8px 14px;background:var(--cobalt);color:#fff;border-radius:8px;font-weight:700;z-index:999" onfocus="this.style.left='16px'" onblur="this.style.left='-9999px'">Ir al contenido</a>
+
 <header>
   <h1>📐 Fotos por obra</h1>
   <span class="sync" id="sync"><span class="d"></span><span id="sync-t">conectando…</span></span>
-  <span class="prog">· <b id="prog">0</b>/466</span>
-  <div style="flex:1"></div>
-  <button class="btn-x" id="btn-reset">Vaciar todo</button>
-  <button class="btn btn-p" id="btn-export">Exportar ⬇</button>
+  <span class="prog">· <b id="prog">0</b>/<span id="total">0</span></span>
+  <div class="hdr-actions">
+    <button class="btn-x" id="btn-reset" style="min-height:44px">Vaciar asignaciones</button>
+    <button class="btn btn-s" id="btn-upload">Subir 📷</button>
+    <button class="btn btn-p" id="btn-export">Exportar ⬇</button>
+  </div>
+  <input type="file" id="file-input" accept="image/*" multiple aria-label="Seleccionar fotos para subir">
 </header>
 
-<div class="obras">
+<div class="obras" role="region" aria-label="Obras">
   <span class="lbl">Obras</span>
   <div id="obras-list" style="display:contents"></div>
   <div class="newobra">
-    <input id="newobra-input" placeholder="Nueva obra…" />
-    <button id="newobra-add" title="Crear">+</button>
+    <input id="newobra-input" placeholder="Nueva obra…" aria-label="Nombre nueva obra" />
+    <button id="newobra-add" title="Crear obra" aria-label="Crear obra">+</button>
   </div>
 </div>
 
-<div class="status" id="status"></div>
-<div class="grid" id="grid"></div>
+<div class="toolbar">
+  <div class="search-wrap">
+    <input type="search" id="search-input" placeholder="Buscar por descripción o nº de foto…" aria-label="Buscar fotos" />
+    <button class="clear-search" id="clear-search" aria-label="Limpiar búsqueda">✕</button>
+  </div>
+  <div class="filter-chips" id="filter-chips" role="group" aria-label="Filtros"></div>
+</div>
 
-<dialog id="dlg">
-  <div class="dlg-h"><span>Resumen</span><button class="btn-x" onclick="document.getElementById('dlg').close()">Cerrar ✕</button></div>
-  <div class="dlg-b"><textarea id="dlg-text" readonly></textarea></div>
+<div class="status" id="status" role="status"></div>
+<div class="result-count" id="result-count"></div>
+<div class="grid" id="grid" role="main"></div>
+
+<!-- BARRA SELECCIÓN MÚLTIPLE -->
+<div class="sel-bar" id="sel-bar" role="toolbar" aria-label="Selección múltiple">
+  <div class="sel-obra-menu" id="sel-obra-menu" role="menu" aria-label="Mover a obra"></div>
+  <span class="sel-count" id="sel-count">0 seleccionadas</span>
+  <button class="btn btn-s" id="sel-mover-btn">Mover a ▾</button>
+  <button class="btn btn-danger" id="sel-quitar-btn">Quitar</button>
+  <button class="btn-x" id="sel-cancel-btn" style="min-height:44px">Cancelar</button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista de foto">
+  <div class="lb-header">
+    <div class="lb-info"><b id="lb-num">#0</b> <span id="lb-file"></span></div>
+    <button class="btn-x" id="lb-close" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="lb-img-wrap" id="lb-img-wrap">
+    <img id="lb-img" src="" alt="Foto en grande">
+    <button class="lb-nav prev" id="lb-prev" aria-label="Foto anterior">‹</button>
+    <button class="lb-nav next" id="lb-next" aria-label="Foto siguiente">›</button>
+  </div>
+  <div class="lb-footer">
+    <div class="lb-obra-chips" id="lb-obra-chips" role="group" aria-label="Asignar a obra"></div>
+    <div class="lb-actions" id="lb-actions"></div>
+    <div class="lb-desc-label">Descripción</div>
+    <textarea class="lb-desc" id="lb-desc" placeholder="Agregá una nota sobre esta foto…" rows="3"></textarea>
+    <div class="lb-desc-status" id="lb-desc-status"></div>
+  </div>
+</div>
+
+<!-- UPLOAD PROGRESS -->
+<div class="upload-progress" id="upload-progress" role="status" aria-live="polite">
+  <span id="up-text">Preparando…</span>
+  <div class="up-bar"><div class="up-fill" id="up-fill"></div></div>
+</div>
+
+<!-- UNDO TOAST -->
+<div class="undo-toast" id="undo-toast" role="status" aria-live="polite">
+  <span class="undo-msg" id="undo-msg"></span>
+  <button class="undo-btn" id="undo-btn">Deshacer</button>
+</div>
+
+<!-- EXPORT DIALOG -->
+<dialog id="dlg-export">
+  <div class="dlg-h"><span>Exportar</span><button class="btn-x" onclick="document.getElementById('dlg-export').close()">Cerrar ✕</button></div>
+  <div class="dlg-b"><textarea class="export-txt" id="dlg-text" readonly></textarea></div>
+  <div class="dlg-actions">
+    <button class="btn btn-p" id="dlg-json">Descargar JSON</button>
+    <button class="btn btn-s" id="dlg-pdf">Generar PDF 📄</button>
+    <button class="btn" style="background:var(--panel);border:1px solid var(--line);color:var(--txt)" id="dlg-backup">Backup completo 💾</button>
+    <button class="btn" style="background:var(--panel);border:1px solid var(--line);color:var(--txt)" id="dlg-zip">ZIP por obra 📦</button>
+  </div>
 </dialog>
 
+<!-- ZIP obra selector dialog -->
+<dialog id="dlg-zip-select">
+  <div class="dlg-h"><span>Descargar ZIP</span><button class="btn-x" onclick="document.getElementById('dlg-zip-select').close()">Cerrar ✕</button></div>
+  <div class="dlg-b" id="dlg-zip-obras"></div>
+</dialog>
+
+<!-- CDN libs -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const PHOTOS = [{"idx": 0, "file": "1779744261360.jpg"}, {"idx": 1, "file": "1779744261377.jpg"}, {"idx": 2, "file": "1779744261395.jpg"}, {"idx": 3, "file": "1779744261412.jpg"}, {"idx": 4, "file": "1779744261428.jpg"}, {"idx": 5, "file": "1779744261445.jpg"}, {"idx": 6, "file": "1779744261463.jpg"}, {"idx": 7, "file": "1779744261479.jpg"}, {"idx": 8, "file": "1779744261495.jpg"}, {"idx": 9, "file": "1779744261510.jpg"}, {"idx": 10, "file": "1779744261525.jpg"}, {"idx": 11, "file": "1779744261541.jpg"}, {"idx": 12, "file": "1779744261556.jpg"}, {"idx": 13, "file": "1779744261573.jpg"}, {"idx": 14, "file": "1779744261592.jpg"}, {"idx": 15, "file": "1779744261615.jpg"}, {"idx": 16, "file": "1779744261635.jpg"}, {"idx": 17, "file": "1779744261656.jpg"}, {"idx": 18, "file": "1779744261675.jpg"}, {"idx": 19, "file": "1779744261695.jpg"}, {"idx": 20, "file": "1779744261715.jpg"}, {"idx": 21, "file": "1779744261732.jpg"}, {"idx": 22, "file": "1779744261749.jpg"}, {"idx": 23, "file": "1779744261766.jpg"}, {"idx": 24, "file": "1779744261784.jpg"}, {"idx": 25, "file": "1779744261801.jpg"}, {"idx": 26, "file": "1779744261821.jpg"}, {"idx": 27, "file": "1779744261839.jpg"}, {"idx": 28, "file": "1779744261858.jpg"}, {"idx": 29, "file": "1779744261877.jpg"}, {"idx": 30, "file": "1779744261897.jpg"}, {"idx": 31, "file": "1779744261914.jpg"}, {"idx": 32, "file": "1779744261932.jpg"}, {"idx": 33, "file": "1779744261951.jpg"}, {"idx": 34, "file": "1779744261968.jpg"}, {"idx": 35, "file": "1779744261986.jpg"}, {"idx": 36, "file": "1779744262004.jpg"}, {"idx": 37, "file": "1779744262021.jpg"}, {"idx": 38, "file": "1779744262040.jpg"}, {"idx": 39, "file": "1779744262058.jpg"}, {"idx": 40, "file": "1779744262076.jpg"}, {"idx": 41, "file": "1779744262094.jpg"}, {"idx": 42, "file": "1779744262114.jpg"}, {"idx": 43, "file": "1779744262131.jpg"}, {"idx": 44, "file": "1779744262167.jpg"}, {"idx": 45, "file": "1779744262184.jpg"}, {"idx": 46, "file": "1779744262200.jpg"}, {"idx": 47, "file": "1779744262216.jpg"}, {"idx": 48, "file": "1779744262231.jpg"}, {"idx": 49, "file": "1779744262271.jpg"}, {"idx": 50, "file": "1779744262295.jpg"}, {"idx": 51, "file": "1779744262311.jpg"}, {"idx": 52, "file": "1779744262328.jpg"}, {"idx": 53, "file": "1779744262345.jpg"}, {"idx": 54, "file": "1779744262361.jpg"}, {"idx": 55, "file": "1779744262378.jpg"}, {"idx": 56, "file": "1779744262395.jpg"}, {"idx": 57, "file": "1779744262413.jpg"}, {"idx": 58, "file": "1779744262430.jpg"}, {"idx": 59, "file": "1779744262452.jpg"}, {"idx": 60, "file": "1779744262474.jpg"}, {"idx": 61, "file": "1779744262499.jpg"}, {"idx": 62, "file": "1779744262521.jpg"}, {"idx": 63, "file": "1779744262544.jpg"}, {"idx": 64, "file": "1779744262570.jpg"}, {"idx": 65, "file": "1779744262586.jpg"}, {"idx": 66, "file": "1779744262601.jpg"}, {"idx": 67, "file": "1779744262617.jpg"}, {"idx": 68, "file": "1779744262633.jpg"}, {"idx": 69, "file": "1779744262649.jpg"}, {"idx": 70, "file": "1779744262665.jpg"}, {"idx": 71, "file": "1779744262682.jpg"}, {"idx": 72, "file": "1779744262698.jpg"}, {"idx": 73, "file": "1779744262714.jpg"}, {"idx": 74, "file": "1779744262729.jpg"}, {"idx": 75, "file": "1779744262746.jpg"}, {"idx": 76, "file": "1779744262760.jpg"}, {"idx": 77, "file": "1779744262778.jpg"}, {"idx": 78, "file": "1779744262797.jpg"}, {"idx": 79, "file": "1779744262815.jpg"}, {"idx": 80, "file": "1779744262837.jpg"}, {"idx": 81, "file": "1779744262859.jpg"}, {"idx": 82, "file": "1779744262882.jpg"}, {"idx": 83, "file": "1779744262903.jpg"}, {"idx": 84, "file": "1779744262924.jpg"}, {"idx": 85, "file": "1779744262946.jpg"}, {"idx": 86, "file": "1779744262966.jpg"}, {"idx": 87, "file": "1779744262990.jpg"}, {"idx": 88, "file": "1779744263013.jpg"}, {"idx": 89, "file": "1779744263037.jpg"}, {"idx": 90, "file": "1779744263057.jpg"}, {"idx": 91, "file": "1779744263078.jpg"}, {"idx": 92, "file": "1779744263100.jpg"}, {"idx": 93, "file": "1779744263121.jpg"}, {"idx": 94, "file": "1779744263145.jpg"}, {"idx": 95, "file": "1779744263167.jpg"}, {"idx": 96, "file": "1779744263188.jpg"}, {"idx": 97, "file": "1779744263208.jpg"}, {"idx": 98, "file": "1779744263229.jpg"}, {"idx": 99, "file": "1779744263249.jpg"}, {"idx": 100, "file": "1779744263268.jpg"}, {"idx": 101, "file": "1779744263291.jpg"}, {"idx": 102, "file": "1779744263311.jpg"}, {"idx": 103, "file": "1779744263331.jpg"}, {"idx": 104, "file": "1779744263351.jpg"}, {"idx": 105, "file": "1779744263372.jpg"}, {"idx": 106, "file": "1779744263393.jpg"}, {"idx": 107, "file": "1779744263412.jpg"}, {"idx": 108, "file": "1779744263435.jpg"}, {"idx": 109, "file": "1779744263461.jpg"}, {"idx": 110, "file": "1779744263489.jpg"}, {"idx": 111, "file": "1779744263513.jpg"}, {"idx": 112, "file": "1779744263540.jpg"}, {"idx": 113, "file": "1779744263564.jpg"}, {"idx": 114, "file": "1779744263587.jpg"}, {"idx": 115, "file": "1779744263613.jpg"}, {"idx": 116, "file": "1779744263639.jpg"}, {"idx": 117, "file": "1779744263665.jpg"}, {"idx": 118, "file": "1779744263690.jpg"}, {"idx": 119, "file": "1779744263716.jpg"}, {"idx": 120, "file": "1779744263739.jpg"}, {"idx": 121, "file": "1779744263761.jpg"}, {"idx": 122, "file": "1779744263783.jpg"}, {"idx": 123, "file": "1779744263813.jpg"}, {"idx": 124, "file": "1779744263836.jpg"}, {"idx": 125, "file": "1779744263860.jpg"}, {"idx": 126, "file": "1779744263890.jpg"}, {"idx": 127, "file": "1779744263914.jpg"}, {"idx": 128, "file": "1779744263936.jpg"}, {"idx": 129, "file": "1779744263961.jpg"}, {"idx": 130, "file": "1779744263984.jpg"}, {"idx": 131, "file": "1779744264009.jpg"}, {"idx": 132, "file": "1779744264034.jpg"}, {"idx": 133, "file": "1779744264067.jpg"}, {"idx": 134, "file": "1779744264092.jpg"}, {"idx": 135, "file": "1779744264115.jpg"}, {"idx": 136, "file": "1779744264137.jpg"}, {"idx": 137, "file": "1779744264160.jpg"}, {"idx": 138, "file": "1779744264185.jpg"}, {"idx": 139, "file": "1779744264209.jpg"}, {"idx": 140, "file": "1779744264235.jpg"}, {"idx": 141, "file": "1779744264264.jpg"}, {"idx": 142, "file": "1779744264287.jpg"}, {"idx": 143, "file": "1779744264314.jpg"}, {"idx": 144, "file": "1779744264341.jpg"}, {"idx": 145, "file": "1779744264366.jpg"}, {"idx": 146, "file": "1779744264391.jpg"}, {"idx": 147, "file": "1779744264416.jpg"}, {"idx": 148, "file": "1779744264438.jpg"}, {"idx": 149, "file": "1779744264464.jpg"}, {"idx": 150, "file": "1779744264490.jpg"}, {"idx": 151, "file": "1779744264517.jpg"}, {"idx": 152, "file": "1779744264543.jpg"}, {"idx": 153, "file": "1779744264567.jpg"}, {"idx": 154, "file": "1779744264593.jpg"}, {"idx": 155, "file": "1779744264620.jpg"}, {"idx": 156, "file": "1779744264646.jpg"}, {"idx": 157, "file": "1779744264671.jpg"}, {"idx": 158, "file": "1779744264698.jpg"}, {"idx": 159, "file": "1779744264723.jpg"}, {"idx": 160, "file": "1779744264748.jpg"}, {"idx": 161, "file": "1779744264771.jpg"}, {"idx": 162, "file": "1779744264797.jpg"}, {"idx": 163, "file": "1779744264821.jpg"}, {"idx": 164, "file": "1779744264848.jpg"}, {"idx": 165, "file": "1779744264871.jpg"}, {"idx": 166, "file": "1779744264919.jpg"}, {"idx": 167, "file": "1779744264939.jpg"}, {"idx": 168, "file": "1779744264965.jpg"}, {"idx": 169, "file": "1779744264986.jpg"}, {"idx": 170, "file": "1779744265012.jpg"}, {"idx": 171, "file": "1779744265032.jpg"}, {"idx": 172, "file": "1779744265055.jpg"}, {"idx": 173, "file": "1779744265084.jpg"}, {"idx": 174, "file": "1779744265105.jpg"}, {"idx": 175, "file": "1779744265127.jpg"}, {"idx": 176, "file": "1779744265150.jpg"}, {"idx": 177, "file": "1779744265195.jpg"}, {"idx": 178, "file": "1779744265215.jpg"}, {"idx": 179, "file": "1779744265242.jpg"}, {"idx": 180, "file": "1779744265260.jpg"}, {"idx": 181, "file": "1779744265284.jpg"}, {"idx": 182, "file": "1779744265308.jpg"}, {"idx": 183, "file": "1779744265328.jpg"}, {"idx": 184, "file": "1779744265351.jpg"}, {"idx": 185, "file": "1779744265369.jpg"}, {"idx": 186, "file": "1779744265389.jpg"}, {"idx": 187, "file": "1779744265411.jpg"}, {"idx": 188, "file": "1779744265434.jpg"}, {"idx": 189, "file": "1779744265454.jpg"}, {"idx": 190, "file": "1779744265476.jpg"}, {"idx": 191, "file": "1779744265501.jpg"}, {"idx": 192, "file": "1779744265522.jpg"}, {"idx": 193, "file": "1779744265548.jpg"}, {"idx": 194, "file": "1779744265573.jpg"}, {"idx": 195, "file": "1779744265593.jpg"}, {"idx": 196, "file": "1779744265612.jpg"}, {"idx": 197, "file": "1779744265635.jpg"}, {"idx": 198, "file": "1779744265653.jpg"}, {"idx": 199, "file": "1779744265669.jpg"}, {"idx": 200, "file": "1779744265687.jpg"}, {"idx": 201, "file": "1779744265710.jpg"}, {"idx": 202, "file": "1779744265736.jpg"}, {"idx": 203, "file": "1779744265765.jpg"}, {"idx": 204, "file": "1779744265792.jpg"}, {"idx": 205, "file": "1779744265816.jpg"}, {"idx": 206, "file": "1779744265842.jpg"}, {"idx": 207, "file": "1779744265864.jpg"}, {"idx": 208, "file": "1779744265890.jpg"}, {"idx": 209, "file": "1779744265916.jpg"}, {"idx": 210, "file": "1779744265941.jpg"}, {"idx": 211, "file": "1779744265967.jpg"}, {"idx": 212, "file": "1779744265992.jpg"}, {"idx": 213, "file": "1779744266017.jpg"}, {"idx": 214, "file": "1779744266044.jpg"}, {"idx": 215, "file": "1779744266069.jpg"}, {"idx": 216, "file": "1779744266093.jpg"}, {"idx": 217, "file": "1779744266115.jpg"}, {"idx": 218, "file": "1779744266139.jpg"}, {"idx": 219, "file": "1779744266161.jpg"}, {"idx": 220, "file": "1779744266182.jpg"}, {"idx": 221, "file": "1779744266207.jpg"}, {"idx": 222, "file": "1779744266228.jpg"}, {"idx": 223, "file": "1779744266249.jpg"}, {"idx": 224, "file": "1779744266267.jpg"}, {"idx": 225, "file": "1779744266292 1.jpg"}, {"idx": 226, "file": "1779744266292.jpg"}, {"idx": 227, "file": "1779744266315.jpg"}, {"idx": 228, "file": "1779744266337.jpg"}, {"idx": 229, "file": "1779744266358.jpg"}, {"idx": 230, "file": "1779744266384.jpg"}, {"idx": 231, "file": "1779744266411.jpg"}, {"idx": 232, "file": "1779744266430.jpg"}, {"idx": 233, "file": "1779744266455.jpg"}, {"idx": 234, "file": "1779744266504.jpg"}, {"idx": 235, "file": "1779744266527.jpg"}, {"idx": 236, "file": "1779744266548.jpg"}, {"idx": 237, "file": "1779744266574.jpg"}, {"idx": 238, "file": "1779744266599.jpg"}, {"idx": 239, "file": "1779744266619.jpg"}, {"idx": 240, "file": "1779744266641.jpg"}, {"idx": 241, "file": "1779744266661.jpg"}, {"idx": 242, "file": "1779744266686.jpg"}, {"idx": 243, "file": "1779744266709.jpg"}, {"idx": 244, "file": "1779744266733.jpg"}, {"idx": 245, "file": "1779744266757.jpg"}, {"idx": 246, "file": "1779744266779.jpg"}, {"idx": 247, "file": "1779744266806.jpg"}, {"idx": 248, "file": "1779744266830.jpg"}, {"idx": 249, "file": "1779744266851.jpg"}, {"idx": 250, "file": "1779744266899.jpg"}, {"idx": 251, "file": "1779744266920.jpg"}, {"idx": 252, "file": "1779744266941.jpg"}, {"idx": 253, "file": "1779744266964.jpg"}, {"idx": 254, "file": "1779744266986.jpg"}, {"idx": 255, "file": "1779744267008.jpg"}, {"idx": 256, "file": "1779744267033.jpg"}, {"idx": 257, "file": "1779744267056.jpg"}, {"idx": 258, "file": "1779744267078.jpg"}, {"idx": 259, "file": "1779744267107.jpg"}, {"idx": 260, "file": "1779744267132.jpg"}, {"idx": 261, "file": "1779744267156.jpg"}, {"idx": 262, "file": "1779744267186.jpg"}, {"idx": 263, "file": "1779744267210.jpg"}, {"idx": 264, "file": "1779744267236.jpg"}, {"idx": 265, "file": "1779744267261.jpg"}, {"idx": 266, "file": "1779744267287.jpg"}, {"idx": 267, "file": "1779744267315.jpg"}, {"idx": 268, "file": "1779744267343.jpg"}, {"idx": 269, "file": "1779744267370.jpg"}, {"idx": 270, "file": "1779744267395.jpg"}, {"idx": 271, "file": "1779744267420.jpg"}, {"idx": 272, "file": "1779744267440.jpg"}, {"idx": 273, "file": "1779744267463.jpg"}, {"idx": 274, "file": "1779744267490.jpg"}, {"idx": 275, "file": "1779744267516.jpg"}, {"idx": 276, "file": "1779744267590.jpg"}, {"idx": 277, "file": "1779744267613.jpg"}, {"idx": 278, "file": "1779744267638.jpg"}, {"idx": 279, "file": "1779744267665.jpg"}, {"idx": 280, "file": "1779744267689.jpg"}, {"idx": 281, "file": "1779744267714.jpg"}, {"idx": 282, "file": "1779744267738.jpg"}, {"idx": 283, "file": "1779744267762.jpg"}, {"idx": 284, "file": "1779744267785.jpg"}, {"idx": 285, "file": "1779744267810.jpg"}, {"idx": 286, "file": "1779744267834.jpg"}, {"idx": 287, "file": "1779744267858.jpg"}, {"idx": 288, "file": "1779744267880.jpg"}, {"idx": 289, "file": "1779744267901.jpg"}, {"idx": 290, "file": "1779744267924.jpg"}, {"idx": 291, "file": "1779744267946.jpg"}, {"idx": 292, "file": "1779744267967.jpg"}, {"idx": 293, "file": "1779744267993.jpg"}, {"idx": 294, "file": "1779744268025.jpg"}, {"idx": 295, "file": "1779744268051.jpg"}, {"idx": 296, "file": "1779744268075.jpg"}, {"idx": 297, "file": "1779744268099.jpg"}, {"idx": 298, "file": "1779744268126.jpg"}, {"idx": 299, "file": "1779744268151.jpg"}, {"idx": 300, "file": "1779744268176.jpg"}, {"idx": 301, "file": "1779744268202.jpg"}, {"idx": 302, "file": "1779744268222.jpg"}, {"idx": 303, "file": "1779744268241.jpg"}, {"idx": 304, "file": "1779744268264.jpg"}, {"idx": 305, "file": "1779744268290.jpg"}, {"idx": 306, "file": "1779744268316.jpg"}, {"idx": 307, "file": "1779744268338.jpg"}, {"idx": 308, "file": "1779744268365.jpg"}, {"idx": 309, "file": "1779744268389.jpg"}, {"idx": 310, "file": "1779744268412.jpg"}, {"idx": 311, "file": "1779744268434.jpg"}, {"idx": 312, "file": "1779744268455.jpg"}, {"idx": 313, "file": "1779744268478.jpg"}, {"idx": 314, "file": "1779744268501.jpg"}, {"idx": 315, "file": "1779744268524.jpg"}, {"idx": 316, "file": "1779744268546.jpg"}, {"idx": 317, "file": "1779744268565.jpg"}, {"idx": 318, "file": "1779744268587.jpg"}, {"idx": 319, "file": "1779744268608.jpg"}, {"idx": 320, "file": "1779744268631.jpg"}, {"idx": 321, "file": "1779744268653.jpg"}, {"idx": 322, "file": "1779744268676.jpg"}, {"idx": 323, "file": "1779744268704.jpg"}, {"idx": 324, "file": "1779744268724.jpg"}, {"idx": 325, "file": "1779744268747.jpg"}, {"idx": 326, "file": "1779744268768.jpg"}, {"idx": 327, "file": "1779744268788.jpg"}, {"idx": 328, "file": "1779744268816.jpg"}, {"idx": 329, "file": "1779744268836.jpg"}, {"idx": 330, "file": "1779744268857.jpg"}, {"idx": 331, "file": "1779744268879.jpg"}, {"idx": 332, "file": "1779744268900.jpg"}, {"idx": 333, "file": "1779744268919.jpg"}, {"idx": 334, "file": "1779744268942.jpg"}, {"idx": 335, "file": "1779744268965.jpg"}, {"idx": 336, "file": "1779744268986.jpg"}, {"idx": 337, "file": "1779744269004.jpg"}, {"idx": 338, "file": "1779744269022.jpg"}, {"idx": 339, "file": "1779744269041.jpg"}, {"idx": 340, "file": "1779744269063.jpg"}, {"idx": 341, "file": "1779744269083.jpg"}, {"idx": 342, "file": "1779744269102.jpg"}, {"idx": 343, "file": "1779744269120.jpg"}, {"idx": 344, "file": "1779744269141.jpg"}, {"idx": 345, "file": "1779744269160.jpg"}, {"idx": 346, "file": "1779744269180.jpg"}, {"idx": 347, "file": "1779744269203.jpg"}, {"idx": 348, "file": "1779744269226.jpg"}, {"idx": 349, "file": "1779744269250.jpg"}, {"idx": 350, "file": "1779744269271.jpg"}, {"idx": 351, "file": "1779744269296.jpg"}, {"idx": 352, "file": "1779744269317.jpg"}, {"idx": 353, "file": "1779744269337.jpg"}, {"idx": 354, "file": "1779744269359.jpg"}, {"idx": 355, "file": "1779744269384.jpg"}, {"idx": 356, "file": "1779744269406.jpg"}, {"idx": 357, "file": "1779744269424.jpg"}, {"idx": 358, "file": "1779744269445.jpg"}, {"idx": 359, "file": "1779744269466.jpg"}, {"idx": 360, "file": "1779744269486.jpg"}, {"idx": 361, "file": "1779744269512.jpg"}, {"idx": 362, "file": "1779744269534.jpg"}, {"idx": 363, "file": "1779744269554.jpg"}, {"idx": 364, "file": "1779744269575.jpg"}, {"idx": 365, "file": "1779744269595.jpg"}, {"idx": 366, "file": "1779744269618.jpg"}, {"idx": 367, "file": "1779744269639.jpg"}, {"idx": 368, "file": "1779744269662.jpg"}, {"idx": 369, "file": "1779744269685.jpg"}, {"idx": 370, "file": "1779744269708.jpg"}, {"idx": 371, "file": "1779744269728.jpg"}, {"idx": 372, "file": "1779744269749.jpg"}, {"idx": 373, "file": "1779744269773.jpg"}, {"idx": 374, "file": "1779744269792.jpg"}, {"idx": 375, "file": "1779744269814.jpg"}, {"idx": 376, "file": "1779744269833.jpg"}, {"idx": 377, "file": "1779744269854.jpg"}, {"idx": 378, "file": "1779744269874.jpg"}, {"idx": 379, "file": "1779744269897.jpg"}, {"idx": 380, "file": "1779744269919.jpg"}, {"idx": 381, "file": "1779744269940.jpg"}, {"idx": 382, "file": "1779744269963.jpg"}, {"idx": 383, "file": "1779744269984.jpg"}, {"idx": 384, "file": "1779744270006.jpg"}, {"idx": 385, "file": "1779744270027.jpg"}, {"idx": 386, "file": "1779744270075.jpg"}, {"idx": 387, "file": "1779744270096.jpg"}, {"idx": 388, "file": "1779744270118.jpg"}, {"idx": 389, "file": "1779744270140.jpg"}, {"idx": 390, "file": "1779744270163.jpg"}, {"idx": 391, "file": "1779744270184.jpg"}, {"idx": 392, "file": "1779744270209.jpg"}, {"idx": 393, "file": "1779744270234.jpg"}, {"idx": 394, "file": "1779744270257.jpg"}, {"idx": 395, "file": "1779744270278.jpg"}, {"idx": 396, "file": "1779744270300.jpg"}, {"idx": 397, "file": "1779744270323.jpg"}, {"idx": 398, "file": "1779744270343.jpg"}, {"idx": 399, "file": "1779744270364.jpg"}, {"idx": 400, "file": "1779744270389.jpg"}, {"idx": 401, "file": "1779744270416.jpg"}, {"idx": 402, "file": "1779744270442.jpg"}, {"idx": 403, "file": "1779744270465.jpg"}, {"idx": 404, "file": "1779744270485.jpg"}, {"idx": 405, "file": "1779744270504.jpg"}, {"idx": 406, "file": "1779744270529.jpg"}, {"idx": 407, "file": "1779744270550.jpg"}, {"idx": 408, "file": "1779744270572.jpg"}, {"idx": 409, "file": "1779744270593.jpg"}, {"idx": 410, "file": "1779744270641.jpg"}, {"idx": 411, "file": "1779744270663.jpg"}, {"idx": 412, "file": "1779744270691.jpg"}, {"idx": 413, "file": "1779744270711.jpg"}, {"idx": 414, "file": "1779744270733.jpg"}, {"idx": 415, "file": "1779744270751.jpg"}, {"idx": 416, "file": "1779744270771.jpg"}, {"idx": 417, "file": "1779744270794.jpg"}, {"idx": 418, "file": "1779744270817.jpg"}, {"idx": 419, "file": "1779744270840.jpg"}, {"idx": 420, "file": "1779744270862.jpg"}, {"idx": 421, "file": "1779744270884.jpg"}, {"idx": 422, "file": "1779744270908.jpg"}, {"idx": 423, "file": "1779744270928.jpg"}, {"idx": 424, "file": "1779744270947.jpg"}, {"idx": 425, "file": "1779744270969.jpg"}, {"idx": 426, "file": "1779744270992.jpg"}, {"idx": 427, "file": "1779744271016.jpg"}, {"idx": 428, "file": "1779744271039.jpg"}, {"idx": 429, "file": "1779744271061.jpg"}, {"idx": 430, "file": "1779744271083.jpg"}, {"idx": 431, "file": "1779744271106.jpg"}, {"idx": 432, "file": "1779744271130.jpg"}, {"idx": 433, "file": "1779744271154.jpg"}, {"idx": 434, "file": "1779744271178.jpg"}, {"idx": 435, "file": "1779744271200.jpg"}, {"idx": 436, "file": "1779744271219.jpg"}, {"idx": 437, "file": "1779744271242.jpg"}, {"idx": 438, "file": "1779744271267.jpg"}, {"idx": 439, "file": "1779744271290.jpg"}, {"idx": 440, "file": "1779744271315.jpg"}, {"idx": 441, "file": "1779744271339.jpg"}, {"idx": 442, "file": "1779744271361.jpg"}, {"idx": 443, "file": "1779744271380.jpg"}, {"idx": 444, "file": "1779744271401.jpg"}, {"idx": 445, "file": "1779744271421.jpg"}, {"idx": 446, "file": "1779744271442.jpg"}, {"idx": 447, "file": "1779744271466.jpg"}, {"idx": 448, "file": "1779744271491.jpg"}, {"idx": 449, "file": "1779744271514.jpg"}, {"idx": 450, "file": "1779744271533.jpg"}, {"idx": 451, "file": "1779744271552.jpg"}, {"idx": 452, "file": "1779744271574.jpg"}, {"idx": 453, "file": "1779744271598.jpg"}, {"idx": 454, "file": "1779744271619.jpg"}, {"idx": 455, "file": "1779744271639.jpg"}, {"idx": 456, "file": "1779744271658.jpg"}, {"idx": 457, "file": "1779744271678.jpg"}, {"idx": 458, "file": "1779744271703.jpg"}, {"idx": 459, "file": "1779744271725.jpg"}, {"idx": 460, "file": "1779744271745.jpg"}, {"idx": 461, "file": "1779744271765.jpg"}, {"idx": 462, "file": "1779744271786.jpg"}, {"idx": 463, "file": "1779744271809.jpg"}, {"idx": 464, "file": "1779744271828.jpg"}, {"idx": 465, "file": "1779744271853.jpg"}];
+/* ====================================================
+   CONSTANTES Y ESTADO
+   ==================================================== */
 const COLORS = ['#2820C9','#EA2A41','#11B5A0','#F59E0B','#8B5CF6','#EC4899','#10B981','#3B82F6','#F97316','#06B6D4','#A855F7','#EF4444'];
-const KEY = 'cosmos-organizador-v2';
-const SB_URL = 'https://mhkezspklwefbidxaqjf.supabase.co';
-const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1oa2V6c3BrbHdlZmJpZHhhcWpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5OTI2MTUsImV4cCI6MjA5NTU2ODYxNX0.7_14CqLUDKZbTNeK1lOMrXNvdovWknpSCwx6u1ZwdPA';
+const SB_URL  = 'https://mhkezspklwefbidxaqjf.supabase.co';
+const SB_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1oa2V6c3BrbHdlZmJpZHhhcWpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5OTI2MTUsImV4cCI6MjA5NTU2ODYxNX0.7_14CqLUDKZbTNeK1lOMrXNvdovWknpSCwx6u1ZwdPA';
+const BUCKET  = 'cosmos-obra-fotos';
+const LS_KEY  = 'cosmos-org-v3';
 
-let st = { obras: [], assign: {}, active: null, hideDone: false };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) st = Object.assign(st, s); } catch(e){}
+// Estado
+let fotos     = [];
+let obras     = [];
+let activeObra = null;
+let hideDone   = false;
+let filterMode = 'all';
+let searchQ    = '';
 
-let cid = localStorage.getItem('cosmos-cid'); if(!cid){ cid='c'+Math.random().toString(36).slice(2,9); localStorage.setItem('cosmos-cid',cid); }
-let sb=null, pushTimer=null;
-const obraById = id => st.obras.find(o=>o.id===id);
-function saveLocal(){ localStorage.setItem(KEY, JSON.stringify({obras:st.obras, assign:st.assign, active:st.active, hideDone:st.hideDone})); }
-function save(){ saveLocal(); pushCloud(); }
+// Selección múltiple
+let selectedIds  = new Set();
+let selModeActive = false;
+let longPressTimer = null;
 
-/* ---------- SYNC ---------- */
-function setSync(s){ const el=document.getElementById('sync'),t=document.getElementById('sync-t');
-  el.className='sync '+(s==='ok'?'ok':s==='saving'?'saving':s==='off'?'off':'');
-  t.textContent = s==='ok'?'Sincronizado':s==='saving'?'Guardando…':s==='off'?'Sin conexión':'conectando…'; }
+// Descripción debounce (captura fotoId en clausura)
+let descPending = null; // { fotoId, value, timer }
 
-async function loadCloud(){
-  if(!sb) return;
+function saveCache(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({fotos,obras,activeObra,hideDone})); }catch(e){} }
+function loadCache(){ try{ const d=JSON.parse(localStorage.getItem(LS_KEY)||'null'); if(d){ fotos=d.fotos||[]; obras=d.obras||[]; activeObra=d.activeObra||null; hideDone=d.hideDone||false; } }catch(e){} }
+
+let sb = null;
+
+/* ====================================================
+   UNDO TOAST
+   ==================================================== */
+let undoTimer = null;
+let undoFn = null;
+
+function showUndo(msg, fn){
+  clearTimeout(undoTimer);
+  undoFn = fn;
+  document.getElementById('undo-msg').textContent = msg;
+  const toast = document.getElementById('undo-toast');
+  toast.classList.add('show');
+  undoTimer = setTimeout(hideUndo, 6000);
+}
+function hideUndo(){
+  document.getElementById('undo-toast').classList.remove('show');
+  undoFn = null;
+}
+document.getElementById('undo-btn').onclick=()=>{
+  if(undoFn){ undoFn(); hideUndo(); }
+};
+
+/* ====================================================
+   SYNC INDICATOR
+   ==================================================== */
+function setSync(s){
+  const el=document.getElementById('sync'), t=document.getElementById('sync-t');
+  el.className='sync '+s;
+  t.textContent = s==='ok'?'Sincronizado':s==='saving'?'Guardando…':s==='off'?'Sin conexión':'conectando…';
+}
+
+/* ====================================================
+   CARGA DESDE SUPABASE
+   ==================================================== */
+async function loadAll(){
+  if(!sb){ loadCache(); render(); return; }
   try{
-    const {data,error}=await sb.from('cosmos_board').select('data').eq('id','cosmos').single();
+    const [fo, ob] = await Promise.all([
+      sb.from('cosmos_fotos').select('*, cosmos_obras(*)').order('idx'),
+      sb.from('cosmos_obras').select('*').order('created_at')
+    ]);
+    if(fo.error) throw fo.error;
+    if(ob.error) throw ob.error;
+    fotos = fo.data || [];
+    obras = ob.data || [];
+    saveCache();
+    setSync('ok');
+  }catch(e){
+    setSync('off');
+    loadCache();
+  }
+  render();
+}
+
+/* ====================================================
+   REALTIME
+   ==================================================== */
+function subscribe(){
+  if(!sb) return;
+  sb.channel('cosmos-rt-v3')
+    .on('postgres_changes',{event:'*',schema:'public',table:'cosmos_fotos'}, handleFotoChange)
+    .on('postgres_changes',{event:'*',schema:'public',table:'cosmos_obras'}, handleObraChange)
+    .subscribe();
+}
+
+async function handleFotoChange(payload){
+  const {eventType, new:n, old:o} = payload;
+  if(eventType==='INSERT'){
+    const {data} = await sb.from('cosmos_fotos').select('*, cosmos_obras(*)').eq('id',n.id).single();
+    // Deduplicar por id (guard anti-doble con push optimista)
+    if(data && !fotos.find(f=>f.id===data.id)){ fotos.push(data); fotos.sort((a,b)=>a.idx-b.idx); }
+  } else if(eventType==='UPDATE'){
+    const {data} = await sb.from('cosmos_fotos').select('*, cosmos_obras(*)').eq('id',n.id).single();
+    if(data){ const i=fotos.findIndex(f=>f.id===n.id); if(i>=0) fotos[i]=data; }
+  } else if(eventType==='DELETE'){
+    fotos = fotos.filter(f=>f.id!==o.id);
+  }
+  saveCache(); render();
+  if(document.getElementById('lightbox').classList.contains('open')) renderLightbox();
+}
+
+async function handleObraChange(payload){
+  const {eventType, new:n, old:o} = payload;
+  if(eventType==='INSERT'){
+    if(!obras.find(ob=>ob.id===n.id)) obras.push(n);
+  } else if(eventType==='UPDATE'){
+    const i=obras.findIndex(ob=>ob.id===n.id); if(i>=0) obras[i]=n;
+  } else if(eventType==='DELETE'){
+    obras = obras.filter(ob=>ob.id!==o.id);
+    if(activeObra===o.id) activeObra=null;
+    fotos = fotos.map(f=>f.obra_id===o.id ? {...f,obra_id:null,cosmos_obras:null} : f);
+  }
+  saveCache(); render();
+}
+
+/* ====================================================
+   OBRAS — CRUD
+   ==================================================== */
+async function addObra(name){
+  name=(name||'').trim(); if(!name) return;
+  const color = COLORS[obras.length % COLORS.length];
+  const id = 'o'+Date.now().toString(36);
+  obras.push({id, name, color});
+  activeObra = id;
+  saveCache(); render();
+  setSync('saving');
+  try{
+    const {error} = await sb.from('cosmos_obras').insert({id,name,color});
     if(error) throw error;
-    const d=data.data||{};
-    const cloudHas=(d.obras&&d.obras.length)||(d.assign&&Object.keys(d.assign).length);
-    const localHas=st.obras.length||Object.keys(st.assign).length;
-    if(cloudHas){ st.obras=d.obras||[]; st.assign=d.assign||{}; if(!obraById(st.active)) st.active=null; saveLocal(); render(); }
-    else if(localHas){ pushCloud(true); }
     setSync('ok');
   }catch(e){ setSync('off'); }
 }
-function pushCloud(now){
-  if(!sb){ setSync('off'); return; }
-  clearTimeout(pushTimer);
-  const run=async()=>{ setSync('saving');
+
+async function delObra(id){
+  const ob = obras.find(o=>o.id===id);
+  if(!ob || !confirm(`¿Borrar "${ob.name}"? Sus fotos quedan sin clasificar.`)) return;
+  obras = obras.filter(o=>o.id!==id);
+  fotos = fotos.map(f=>f.obra_id===id ? {...f,obra_id:null,cosmos_obras:null} : f);
+  if(activeObra===id) activeObra=null;
+  saveCache(); render();
+  setSync('saving');
+  try{
+    const {error} = await sb.from('cosmos_obras').delete().eq('id',id);
+    if(error) throw error;
+    setSync('ok');
+  }catch(e){ setSync('off'); }
+}
+
+/* ====================================================
+   MOVER FOTO A OBRA (lightbox + undo)
+   ==================================================== */
+async function moveFotoToObra(fotoId, obraId){
+  const f = fotos.find(x=>x.id===fotoId); if(!f) return;
+  const prev = f.obra_id;
+  const prevOb = f.cosmos_obras;
+  f.obra_id = obraId;
+  f.cosmos_obras = obraId ? (obras.find(o=>o.id===obraId)||null) : null;
+  saveCache(); render(); renderLightbox();
+  setSync('saving');
+  const {error} = await sb.from('cosmos_fotos').update({obra_id:obraId}).eq('id',fotoId);
+  setSync(error?'off':'ok');
+  const destName = obraId ? (f.cosmos_obras?.name||'obra') : 'sin clasificar';
+  showUndo(`Movida a ${destName}`, ()=>moveFotoToObra(fotoId, prev));
+}
+
+/* ====================================================
+   ASIGNAR (tap en card — usa obra activa)
+   ==================================================== */
+async function assignPhoto(fotoId){
+  if(!activeObra){ flash(); return; }
+  const foto = fotos.find(f=>f.id===fotoId); if(!foto) return;
+  const prevObra = foto.obra_id;
+  const newObra  = foto.obra_id===activeObra ? null : activeObra;
+  const obraObj  = newObra ? obras.find(o=>o.id===newObra) : null;
+  foto.obra_id     = newObra;
+  foto.cosmos_obras = obraObj || null;
+  saveCache(); render();
+  setSync('saving');
+  const {error} = await sb.from('cosmos_fotos').update({obra_id:newObra}).eq('id',fotoId);
+  setSync(error?'off':'ok');
+  showUndo(newObra?`Asignada a ${obraObj?.name}`:'Quitada de obra', ()=>{
+    moveFotoToObra(fotoId, prevObra);
+  });
+}
+
+/* ====================================================
+   SELECCIÓN MÚLTIPLE
+   ==================================================== */
+function enterSelMode(firstId){
+  selModeActive = true;
+  selectedIds.clear();
+  if(firstId) selectedIds.add(firstId);
+  document.getElementById('grid').classList.add('sel-mode');
+  render();
+  updateSelBar();
+}
+
+function exitSelMode(){
+  selModeActive = false;
+  selectedIds.clear();
+  document.getElementById('grid').classList.remove('sel-mode');
+  document.getElementById('sel-bar').classList.remove('show');
+  document.getElementById('sel-obra-menu').classList.remove('show');
+  render();
+}
+
+function toggleSel(fotoId){
+  if(selectedIds.has(fotoId)) selectedIds.delete(fotoId);
+  else selectedIds.add(fotoId);
+  // Actualizar solo la card afectada sin re-render completo
+  const card = document.querySelector(`.card[data-id="${fotoId}"]`);
+  if(card) card.classList.toggle('selected', selectedIds.has(fotoId));
+  updateSelBar();
+}
+
+function updateSelBar(){
+  const bar = document.getElementById('sel-bar');
+  bar.classList.toggle('show', selModeActive);
+  document.getElementById('sel-count').textContent = `${selectedIds.size} seleccionada${selectedIds.size!==1?'s':''}`;
+}
+
+async function batchMove(targetObraId){
+  if(!selectedIds.size) return;
+  const ids = [...selectedIds];
+  // Guardar estado previo para undo
+  const prevMap = Object.fromEntries(ids.map(id=>{ const f=fotos.find(x=>x.id===id); return [id, f?.obra_id||null]; }));
+  // Optimista
+  ids.forEach(id=>{
+    const f = fotos.find(x=>x.id===id); if(!f) return;
+    f.obra_id = targetObraId;
+    f.cosmos_obras = targetObraId ? (obras.find(o=>o.id===targetObraId)||null) : null;
+  });
+  saveCache(); render();
+  exitSelMode();
+  document.getElementById('sel-obra-menu').classList.remove('show');
+  setSync('saving');
+  const {error} = await sb.from('cosmos_fotos').update({obra_id:targetObraId}).in('id', ids);
+  setSync(error?'off':'ok');
+  const destName = targetObraId ? (obras.find(o=>o.id===targetObraId)?.name||'obra') : 'sin clasificar';
+  showUndo(`${ids.length} fotos → ${destName}`, async()=>{
+    ids.forEach(id=>{
+      const f=fotos.find(x=>x.id===id); if(!f) return;
+      const pId = prevMap[id];
+      f.obra_id = pId;
+      f.cosmos_obras = pId ? (obras.find(o=>o.id===pId)||null) : null;
+    });
+    saveCache(); render();
+    setSync('saving');
+    // Undo en lote: por cada id previo diferente
+    const groups = {};
+    ids.forEach(id=>{ const p=prevMap[id]||'null'; (groups[p]=groups[p]||[]).push(id); });
+    for(const [pId, gIds] of Object.entries(groups)){
+      await sb.from('cosmos_fotos').update({obra_id:pId==='null'?null:pId}).in('id',gIds);
+    }
+    setSync('ok');
+  });
+}
+
+// Botones de la barra de selección
+document.getElementById('sel-mover-btn').onclick=(e)=>{
+  e.stopPropagation();
+  const menu = document.getElementById('sel-obra-menu');
+  if(menu.classList.contains('show')){ menu.classList.remove('show'); return; }
+  menu.innerHTML='';
+  const chips = [{id:null,name:'Sin clasificar',color:null}, ...obras];
+  chips.forEach(o=>{
+    const btn = document.createElement('button');
+    btn.className='sel-obra-chip';
+    btn.innerHTML = o.color ? `<span class="chip-dot" style="background:${o.color}"></span>${o.name}` : o.name;
+    btn.onclick=()=>batchMove(o.id);
+    menu.appendChild(btn);
+  });
+  menu.classList.add('show');
+};
+document.getElementById('sel-quitar-btn').onclick=()=>batchMove(null);
+document.getElementById('sel-cancel-btn').onclick=exitSelMode;
+document.addEventListener('click',(e)=>{
+  const menu = document.getElementById('sel-obra-menu');
+  if(!e.target.closest('#sel-mover-btn') && !e.target.closest('#sel-obra-menu')) menu.classList.remove('show');
+});
+
+/* ====================================================
+   DESCRIPCIÓN — debounce con closure sobre fotoId
+   ==================================================== */
+async function flushDescPending(){
+  if(!descPending) return;
+  clearTimeout(descPending.timer);
+  const {fotoId, value} = descPending;
+  descPending = null;
+  await setDescripcion(fotoId, value);
+}
+
+async function setDescripcion(fotoId, desc){
+  const foto = fotos.find(f=>f.id===fotoId); if(!foto) return;
+  foto.descripcion = desc;
+  saveCache();
+  setSync('saving');
+  try{
+    const {error} = await sb.from('cosmos_fotos').update({descripcion:desc||null}).eq('id',fotoId);
+    if(error) throw error;
+    setSync('ok');
+  }catch(e){ setSync('off'); }
+}
+
+/* ====================================================
+   SUBIR FOTOS
+   ==================================================== */
+async function compressImage(file, maxPx, quality, outputType='image/jpeg'){
+  return new Promise(resolve=>{
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = ()=>{
+      URL.revokeObjectURL(url);
+      let w=img.width, h=img.height;
+      if(w>maxPx||h>maxPx){ const s=maxPx/Math.max(w,h); w=Math.round(w*s); h=Math.round(h*s); }
+      const canvas = document.createElement('canvas'); canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      canvas.toBlob(blob=>resolve(blob), outputType, quality);
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+}
+
+async function uploadFiles(files){
+  if(!sb){ alert('Sin conexión a Supabase — no se pueden subir fotos.'); return; }
+  const arr = Array.from(files);
+  if(!arr.length) return;
+
+  const up = document.getElementById('upload-progress');
+  const upText = document.getElementById('up-text');
+  const upFill = document.getElementById('up-fill');
+  up.classList.add('show');
+
+  for(let i=0;i<arr.length;i++){
+    const file = arr[i];
+    upText.textContent = `Subiendo ${i+1}/${arr.length}…`;
+    upFill.style.width = `${Math.round((i/arr.length)*100)}%`;
+
+    const uuid = crypto.randomUUID();
+    let fullPath = null, thumbPath = null;
+
     try{
-      const doc={obras:st.obras, assign:st.assign, _by:cid, _ts:Date.now()};
-      const {error}=await sb.from('cosmos_board').update({data:doc, updated_at:new Date().toISOString()}).eq('id','cosmos');
-      if(error) throw error; setSync('ok');
-    }catch(e){ setSync('off'); }
-  };
-  if(now) run(); else pushTimer=setTimeout(run,700);
-}
-function subscribe(){
-  if(!sb) return;
-  sb.channel('cosmos_rt').on('postgres_changes',{event:'UPDATE',schema:'public',table:'cosmos_board'},(p)=>{
-    const d=p.new && p.new.data; if(!d || d._by===cid) return;
-    st.obras=d.obras||[]; st.assign=d.assign||{}; if(!obraById(st.active)) st.active=null; saveLocal(); render();
-  }).subscribe();
+      // Comprimir
+      const fullBlob = await compressImage(file, 1600, 0.82, 'image/jpeg');
+      if(!fullBlob){ upText.textContent=`Foto ${i+1}: no se pudo comprimir. Continuando…`; await new Promise(r=>setTimeout(r,1200)); continue; }
+
+      let thumbBlob = await compressImage(file, 400, 0.80, 'image/webp');
+      let thumbExt = 'webp';
+      if(!thumbBlob || thumbBlob.size<100){
+        thumbBlob = await compressImage(file, 400, 0.80, 'image/jpeg');
+        thumbExt = 'jpg';
+      }
+
+      // Subir full
+      fullPath = `uploads/${uuid}.jpg`;
+      const {error:e1} = await sb.storage.from(BUCKET).upload(fullPath, fullBlob, {contentType:'image/jpeg',cacheControl:'3600'});
+      if(e1) throw e1;
+      const fullUrl = sb.storage.from(BUCKET).getPublicUrl(fullPath).data.publicUrl;
+
+      // Subir thumb
+      thumbPath = `uploads/${uuid}_thumb.${thumbExt}`;
+      const {error:e2} = await sb.storage.from(BUCKET).upload(thumbPath, thumbBlob, {contentType:thumbExt==='webp'?'image/webp':'image/jpeg',cacheControl:'3600'});
+      if(e2) throw e2;
+      const thumbUrl = sb.storage.from(BUCKET).getPublicUrl(thumbPath).data.publicUrl;
+
+      // Insert sin idx (asignado por DB)
+      const {data:inserted, error:e3} = await sb.from('cosmos_fotos')
+        .insert({ file:file.name, thumb_url:thumbUrl, full_url:fullUrl, obra_id:activeObra||null, is_upload:true })
+        .select('*, cosmos_obras(*)')
+        .single();
+      if(e3) throw e3;
+
+      // Push optimista (realtime deduplicará)
+      if(!fotos.find(f=>f.id===inserted.id)){
+        fotos.push(inserted);
+        fotos.sort((a,b)=>a.idx-b.idx);
+      }
+      saveCache(); render();
+
+    }catch(err){
+      // Limpiar huérfanos de Storage si el insert falló después de subir
+      if(sb && (fullPath||thumbPath)){
+        const toDelete = [fullPath, thumbPath].filter(Boolean);
+        sb.storage.from(BUCKET).remove(toDelete).catch(()=>{});
+      }
+      upText.textContent = `Error en foto ${i+1}: ${err.message||String(err)}. Continuando…`;
+      await new Promise(r=>setTimeout(r,1800));
+    }
+  }
+
+  upFill.style.width = '100%';
+  upText.textContent = `✓ Listo (${arr.length} foto${arr.length>1?'s':''})`;
+  setTimeout(()=>up.classList.remove('show'),2500);
+  render();
 }
 
-/* ---------- ACCIONES ---------- */
-function addObra(name){ name=(name||'').trim(); if(!name) return;
-  st.obras.push({id:'o'+Date.now().toString(36), name, color:COLORS[st.obras.length%COLORS.length]});
-  st.active=st.obras[st.obras.length-1].id; save(); render(); }
-function delObra(id){ if(!confirm('¿Borrar esta obra? Sus fotos quedan sin clasificar.')) return;
-  st.obras=st.obras.filter(o=>o.id!==id); for(const k in st.assign) if(st.assign[k]===id) delete st.assign[k];
-  if(st.active===id) st.active=null; save(); render(); }
-function clickPhoto(idx){ if(!st.active){ flash(); return; }
-  if(st.assign[idx]===st.active) delete st.assign[idx]; else st.assign[idx]=st.active; save(); render(); }
-function flash(){ const s=document.getElementById('status'); s.style.transition='none'; s.style.background='rgba(234,42,65,.18)'; setTimeout(()=>{s.style.transition='background .6s';s.style.background='';},60); }
+/* ====================================================
+   BORRAR FOTO (uploads solamente)
+   ==================================================== */
+async function deleteFoto(fotoId){
+  const foto = fotos.find(f=>f.id===fotoId); if(!foto||!foto.is_upload) return;
+  if(!confirm('¿Borrar esta foto? La acción no se puede deshacer.')) return;
+  fotos = fotos.filter(f=>f.id!==fotoId);
+  saveCache(); render();
+  closeLightbox();
+  try{
+    const urlToPath = url => {
+      if(!url||!url.includes('/object/public/'+BUCKET+'/')) return null;
+      return url.split('/object/public/'+BUCKET+'/')[1].split('?')[0];
+    };
+    const paths = [urlToPath(foto.full_url), urlToPath(foto.thumb_url)].filter(Boolean);
+    if(paths.length) await sb.storage.from(BUCKET).remove(paths);
+    await sb.from('cosmos_fotos').delete().eq('id',fotoId);
+  }catch(e){ setSync('off'); }
+}
 
-/* ---------- RENDER ---------- */
+/* ====================================================
+   RENDER
+   ==================================================== */
+function getVisibleFotos(){
+  let list = fotos.slice();
+  if(hideDone)      list = list.filter(f=>!f.obra_id);
+  if(filterMode==='unassigned') list = list.filter(f=>!f.obra_id);
+  else if(filterMode!=='all')   list = list.filter(f=>f.obra_id===filterMode);
+  if(searchQ){
+    const q = searchQ.toLowerCase();
+    list = list.filter(f=> String(f.idx).includes(q) || (f.descripcion||'').toLowerCase().includes(q));
+  }
+  return list;
+}
+
+function obraById(id){ return obras.find(o=>o.id===id)||null; }
+
 function render(){
-  document.getElementById('prog').textContent=Object.keys(st.assign).length;
-  const ol=document.getElementById('obras-list'); ol.innerHTML='';
-  st.obras.forEach(o=>{ const cnt=Object.values(st.assign).filter(v=>v===o.id).length;
-    const el=document.createElement('div'); el.className='opill'+(st.active===o.id?' active':'');
-    if(st.active===o.id) el.style.background=o.color;
-    el.innerHTML=`<span class="c" style="color:${st.active===o.id?'#fff':o.color}">●</span>${o.name} <span class="c">${cnt}</span><span class="x">✕</span>`;
-    el.onclick=(e)=>{ if(e.target.classList.contains('x')){delObra(o.id);return;} st.active=st.active===o.id?null:o.id; save(); render(); };
-    ol.appendChild(el); });
-  const s=document.getElementById('status'); const a=obraById(st.active); s.className='status'+(a?'':' empty-state');
-  s.innerHTML=(a?`<span class="dot" style="background:${a.color}"></span>Tocá las fotos de <span class="big" style="color:${a.color}">${a.name}</span>. (Tocá otra vez para sacar.)`
-    :`⬆ Creá o elegí una obra para empezar.`)
-    +`<label class="toggle"><input type="checkbox" id="hd" ${st.hideDone?'checked':''}> Ocultar clasificadas</label>`;
-  document.getElementById('hd').onchange=(e)=>{ st.hideDone=e.target.checked; save(); render(); };
-  const g=document.getElementById('grid'); g.innerHTML=''; let shown=0;
-  PHOTOS.forEach(p=>{ const o=obraById(st.assign[p.idx]); if(st.hideDone&&o) return; shown++;
-    const c=document.createElement('div'); c.className='card'+(o?' on':'');
-    c.innerHTML=`<img loading="lazy" src="thumbs/${String(p.idx).padStart(3,'0')}.webp" alt="">
-      <div class="num">${p.idx}</div>
-      <div class="veil" style="background:${o?o.color+'cc':'transparent'}"><div class="ck">✓</div><div class="nm">${o?o.name:''}</div></div>`;
-    c.onclick=()=>clickPhoto(p.idx); g.appendChild(c); });
-  if(!shown){ const e=document.createElement('div'); e.className='empty'; e.textContent=st.hideDone?'🎉 ¡Todas las visibles clasificadas! Destildá "ocultar" para revisar.':'No hay fotos.'; g.appendChild(e); }
+  // Progreso
+  const total = fotos.length;
+  const asignadas = fotos.filter(f=>f.obra_id).length;
+  document.getElementById('prog').textContent = asignadas;
+  document.getElementById('total').textContent = total;
+
+  // Pills de obras
+  const ol = document.getElementById('obras-list'); ol.innerHTML='';
+  obras.forEach(o=>{
+    const cnt = fotos.filter(f=>f.obra_id===o.id).length;
+    const el = document.createElement('div');
+    el.className = 'opill'+(activeObra===o.id?' active':'');
+    if(activeObra===o.id) el.style.background = o.color;
+    el.setAttribute('role','button');
+    el.setAttribute('aria-pressed', activeObra===o.id?'true':'false');
+    el.innerHTML = `<span class="c" style="color:${activeObra===o.id?'#fff':o.color}">●</span>${o.name} <span class="c">${cnt}</span><span class="x" title="Borrar obra">✕</span>`;
+    el.onclick=(e)=>{
+      if(e.target.classList.contains('x')){ delObra(o.id); return; }
+      activeObra = activeObra===o.id ? null : o.id;
+      render();
+    };
+    ol.appendChild(el);
+  });
+
+  // Chips de filtro
+  const fc = document.getElementById('filter-chips'); fc.innerHTML='';
+  const chips = [{id:'all',label:'Todas'},{id:'unassigned',label:'Sin clasificar'},...obras.map(o=>({id:o.id,label:o.name,color:o.color}))];
+  chips.forEach(ch=>{
+    const btn = document.createElement('button');
+    btn.className = 'fchip'+(filterMode===ch.id?' active':'');
+    if(ch.color && filterMode===ch.id) btn.style.borderColor=ch.color;
+    btn.textContent = ch.label;
+    btn.onclick=()=>{ filterMode=ch.id; render(); };
+    fc.appendChild(btn);
+  });
+
+  // Status
+  const s = document.getElementById('status');
+  const a = obraById(activeObra);
+  s.className = 'status'+(a?'':' empty-state');
+  s.innerHTML = (a
+    ? `<span class="dot" style="background:${a.color}"></span>Tocá las fotos de <span class="big" style="color:${a.color}">${a.name}</span>.`
+    : selModeActive ? `<span style="color:var(--teal);font-weight:800">${selectedIds.size} seleccionadas</span>`
+    : `⬆ Creá o elegí una obra. Long-press para selección múltiple.`)
+    + `<label class="toggle"><input type="checkbox" id="hd" ${hideDone?'checked':''}> Ocultar clasificadas</label>`;
+  document.getElementById('hd').onchange=(e)=>{ hideDone=e.target.checked; render(); };
+
+  // Grid
+  const visible = getVisibleFotos();
+  document.getElementById('result-count').textContent = `${visible.length} foto${visible.length!==1?'s':''}`;
+  const g = document.getElementById('grid'); g.innerHTML='';
+
+  if(!visible.length){
+    const e = document.createElement('div'); e.className='empty';
+    if(searchQ) e.textContent='Sin resultados para "'+searchQ+'".';
+    else if(hideDone) e.textContent='🎉 ¡Todas clasificadas! Destildá "ocultar" para revisar.';
+    else if(filterMode==='unassigned') e.textContent='No hay fotos sin clasificar.';
+    else e.textContent='No hay fotos.';
+    g.appendChild(e); return;
+  }
+
+  visible.forEach(foto=>{
+    const ob = foto.cosmos_obras || obraById(foto.obra_id);
+    const thumbSrc = foto.thumb_url || (foto.file ? `thumbs/${String(foto.idx).padStart(3,'0')}.webp` : '');
+    const c = document.createElement('div');
+    c.className = 'card'+(ob?' on':'')+(selectedIds.has(foto.id)?' selected':'');
+    c.setAttribute('data-id', foto.id);
+
+    c.innerHTML = `
+      <img loading="lazy" src="${thumbSrc}" alt="Foto ${foto.idx}" width="150" height="112">
+      <div class="num">${foto.idx}</div>
+      <div class="veil" style="background:${ob?ob.color+'cc':'transparent'}">
+        <div class="ck">✓</div>
+        <div class="nm">${ob?ob.name:''}</div>
+      </div>
+      ${foto.descripcion ? '<div class="desc-badge" title="Tiene descripción">📝</div>' : ''}
+      <div class="sel-check"></div>
+      <div class="card-tap" role="button" aria-label="${selModeActive?'Seleccionar':'Asignar'} foto ${foto.idx}" tabindex="0"></div>
+      <button class="zoom-btn" aria-label="Ver foto ${foto.idx} en grande">🔍</button>
+    `;
+
+    // Long-press para entrar en modo selección
+    const tap = c.querySelector('.card-tap');
+    tap.addEventListener('pointerdown', ()=>{
+      longPressTimer = setTimeout(()=>{ longPressTimer=null; if(!selModeActive) enterSelMode(foto.id); else toggleSel(foto.id); }, 500);
+    }, {passive:true});
+    tap.addEventListener('pointerup', ()=>{ clearTimeout(longPressTimer); longPressTimer=null; }, {passive:true});
+    tap.addEventListener('pointercancel', ()=>{ clearTimeout(longPressTimer); longPressTimer=null; }, {passive:true});
+
+    tap.onclick=(e)=>{
+      e.stopPropagation();
+      if(longPressTimer){ clearTimeout(longPressTimer); longPressTimer=null; } // era click normal, no long-press
+      if(selModeActive){ toggleSel(foto.id); return; }
+      assignPhoto(foto.id);
+    };
+    tap.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selModeActive?toggleSel(foto.id):assignPhoto(foto.id); } };
+
+    c.querySelector('.zoom-btn').onclick=(e)=>{ e.stopPropagation(); openLightbox(foto.id); };
+
+    g.appendChild(c);
+  });
 }
 
-function exportData(){ return { generado:new Date().toISOString(),
-  obras: st.obras.map(o=>{ const idxs=Object.keys(st.assign).filter(k=>st.assign[k]===o.id).map(Number).sort((a,b)=>a-b);
-    return { obra:o.name, cantidad:idxs.length, numeros:idxs, archivos:idxs.map(i=>PHOTOS.find(x=>x.idx===i).file) }; }),
-  sinClasificar: PHOTOS.filter(p=>!st.assign[p.idx]).length }; }
+function flash(){
+  const s=document.getElementById('status');
+  s.style.transition='none'; s.style.background='rgba(234,42,65,.18)';
+  setTimeout(()=>{s.style.transition='background .6s';s.style.background='';},60);
+}
 
-document.getElementById('btn-export').onclick=()=>{ if(!st.obras.length){ alert('Todavía no hay obras.'); return; }
-  const d=exportData(); let t='RESUMEN\n\n'; d.obras.forEach(o=>{ t+=`■ ${o.obra}: ${o.cantidad} fotos\n  Nº ${o.numeros.join(', ')||'—'}\n\n`; });
+/* ====================================================
+   LIGHTBOX
+   ==================================================== */
+let lbFotoId = null;
+
+function openLightbox(fotoId){
+  flushDescPending(); // guardar descripción pendiente antes de abrir nueva foto
+  lbFotoId = fotoId;
+  renderLightbox();
+  const lb = document.getElementById('lightbox');
+  lb.classList.add('open');
+  lb.setAttribute('aria-hidden','false');
+  document.getElementById('lb-close').focus();
+  document.addEventListener('keydown', lbKeyHandler);
+  setupSwipe();
+}
+
+function closeLightbox(){
+  flushDescPending(); // guardar descripción pendiente al cerrar
+  const lb = document.getElementById('lightbox');
+  lb.classList.remove('open');
+  lb.setAttribute('aria-hidden','true');
+  document.removeEventListener('keydown', lbKeyHandler);
+  lbFotoId = null;
+}
+
+function renderLightbox(){
+  const foto = fotos.find(f=>f.id===lbFotoId); if(!foto) return;
+  const ob = foto.cosmos_obras || obraById(foto.obra_id);
+
+  document.getElementById('lb-num').textContent = `#${foto.idx}`;
+  document.getElementById('lb-file').textContent = foto.file||'';
+
+  const imgSrc = foto.full_url || foto.thumb_url || (foto.file ? `thumbs/${String(foto.idx).padStart(3,'0')}.webp` : '');
+  const img = document.getElementById('lb-img');
+  img.src = imgSrc;
+  img.alt = `Foto ${foto.idx}`;
+
+  // Chips de obra (selector)
+  const chipsContainer = document.getElementById('lb-obra-chips');
+  chipsContainer.innerHTML='';
+  const allObraChips = [{id:null, name:'Sin clasificar', color:null}, ...obras];
+  allObraChips.forEach(o=>{
+    const chip = document.createElement('button');
+    const isActive = foto.obra_id === o.id;
+    chip.className = 'lb-obra-chip' + (isActive?' active':'') + (!o.id?' unclassified':'');
+    if(isActive && o.color) chip.style.background = o.color;
+    chip.innerHTML = o.color
+      ? `<span class="chip-dot" style="background:${isActive?'rgba(255,255,255,.7)':o.color}"></span>${o.name}`
+      : o.name;
+    chip.setAttribute('aria-pressed', isActive?'true':'false');
+    chip.setAttribute('aria-label', `${isActive?'Quitar de':'Mover a'} ${o.name}`);
+    chip.onclick=()=>{
+      const newId = isActive ? null : o.id; // tap en activo = quitar
+      moveFotoToObra(lbFotoId, newId);
+    };
+    chipsContainer.appendChild(chip);
+  });
+
+  // Acciones (solo borrar para uploads)
+  const acts = document.getElementById('lb-actions');
+  acts.innerHTML='';
+  if(foto.is_upload){
+    const bdel = document.createElement('button');
+    bdel.className='btn btn-danger';
+    bdel.textContent='Borrar foto 🗑';
+    bdel.onclick=()=>deleteFoto(foto.id);
+    acts.appendChild(bdel);
+  }
+
+  // Descripción — NO sobrescribir si es la misma foto (evitar perder cambios en curso)
+  const ta = document.getElementById('lb-desc');
+  if(!descPending || descPending.fotoId !== lbFotoId){
+    ta.value = foto.descripcion||'';
+    document.getElementById('lb-desc-status').textContent='';
+  }
+
+  // Nav
+  const visible = getVisibleFotos();
+  const idx = visible.findIndex(f=>f.id===lbFotoId);
+  document.getElementById('lb-prev').style.display = idx>0?'':'none';
+  document.getElementById('lb-next').style.display = idx<visible.length-1?'':'none';
+}
+
+function lbNav(dir){
+  flushDescPending(); // flush antes de navegar
+  const visible = getVisibleFotos();
+  const idx = visible.findIndex(f=>f.id===lbFotoId);
+  const next = visible[idx+dir];
+  if(next){ lbFotoId=next.id; renderLightbox(); }
+}
+
+function lbKeyHandler(e){
+  if(e.key==='Escape') closeLightbox();
+  if(e.key==='ArrowLeft') lbNav(-1);
+  if(e.key==='ArrowRight') lbNav(1);
+}
+
+function setupSwipe(){
+  const wrap = document.getElementById('lb-img-wrap');
+  let sx=0;
+  const onStart = e=>{ sx = e.touches?.[0]?.clientX ?? e.clientX; };
+  const onEnd   = e=>{
+    const ex = e.changedTouches?.[0]?.clientX ?? e.clientX;
+    if(Math.abs(ex-sx)>50){ lbNav(ex-sx<0?1:-1); }
+  };
+  wrap.removeEventListener('touchstart', wrap._ts);
+  wrap.removeEventListener('touchend', wrap._te);
+  wrap._ts=onStart; wrap._te=onEnd;
+  wrap.addEventListener('touchstart', onStart, {passive:true});
+  wrap.addEventListener('touchend', onEnd, {passive:true});
+}
+
+document.getElementById('lb-close').onclick = closeLightbox;
+document.getElementById('lightbox').addEventListener('click', e=>{ if(e.target===document.getElementById('lightbox')) closeLightbox(); });
+document.getElementById('lb-prev').onclick = ()=>lbNav(-1);
+document.getElementById('lb-next').onclick = ()=>lbNav(1);
+
+// Descripción con debounce — closure captura fotoId en el momento
+document.getElementById('lb-desc').addEventListener('input', e=>{
+  const capturedFotoId = lbFotoId; // capturar ahora, no al dispararse el timer
+  const value = e.target.value;
+  // Actualizar en memoria inmediatamente
+  const foto = fotos.find(f=>f.id===capturedFotoId);
+  if(foto) foto.descripcion = value;
+  document.getElementById('lb-desc-status').textContent='Guardando…';
+
+  // Cancelar pending anterior
+  if(descPending) clearTimeout(descPending.timer);
+
+  const timer = setTimeout(async()=>{
+    descPending = null;
+    await setDescripcion(capturedFotoId, value);
+    // Solo actualizar status si seguimos en la misma foto
+    if(lbFotoId === capturedFotoId){
+      document.getElementById('lb-desc-status').textContent='Guardado ✓';
+      render();
+      setTimeout(()=>{ if(lbFotoId===capturedFotoId) document.getElementById('lb-desc-status').textContent=''; },2000);
+    } else {
+      render(); // actualiza badge en card de la foto anterior
+    }
+  }, 600);
+
+  descPending = { fotoId: capturedFotoId, value, timer };
+});
+
+/* ====================================================
+   BÚSQUEDA
+   ==================================================== */
+document.getElementById('search-input').addEventListener('input', e=>{
+  searchQ = e.target.value.trim();
+  render();
+});
+document.getElementById('clear-search').onclick=()=>{
+  document.getElementById('search-input').value='';
+  searchQ=''; render();
+};
+
+/* ====================================================
+   EXPORT UTILS
+   ==================================================== */
+function buildExportData(){
+  return {
+    generado: new Date().toISOString(),
+    obras: obras.map(o=>{
+      const fs = fotos.filter(f=>f.obra_id===o.id).sort((a,b)=>a.idx-b.idx);
+      return { obra:o.name, color:o.color, cantidad:fs.length, numeros:fs.map(f=>f.idx),
+        archivos:fs.map(f=>f.file||String(f.idx)),
+        descripcion:Object.fromEntries(fs.filter(f=>f.descripcion).map(f=>[f.idx,f.descripcion])) };
+    }),
+    sinClasificar: fotos.filter(f=>!f.obra_id).length
+  };
+}
+
+document.getElementById('btn-export').onclick=()=>{
+  if(!obras.length){ alert('Todavía no hay obras.'); return; }
+  const d = buildExportData();
+  let t='RESUMEN\n\n';
+  d.obras.forEach(o=>{ t+=`■ ${o.obra}: ${o.cantidad} fotos\n  Nº ${o.numeros.join(', ')||'—'}\n\n`; });
   t+=`Sin clasificar: ${d.sinClasificar}`;
-  document.getElementById('dlg-text').value=t; document.getElementById('dlg').showModal();
-  const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}); const a=document.createElement('a');
-  a.href=URL.createObjectURL(b); a.download='cosmos-fotos-por-obra.json'; a.click(); };
-document.getElementById('btn-reset').onclick=()=>{ if(confirm('¿Vaciar TODO para todos (también en la nube)?')){ st={obras:[],assign:{},active:null,hideDone:false}; save(); render(); } };
-document.getElementById('newobra-add').onclick=()=>{ const i=document.getElementById('newobra-input'); addObra(i.value); i.value=''; i.focus(); };
-document.getElementById('newobra-input').onkeydown=(e)=>{ if(e.key==='Enter'){ addObra(e.target.value); e.target.value=''; } };
+  document.getElementById('dlg-text').value = t;
+  document.getElementById('dlg-export').showModal();
+};
 
-/* ---------- INIT ---------- */
+document.getElementById('dlg-json').onclick=()=>{
+  const d = buildExportData();
+  const b = new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(b); a.download='cosmos-fotos-por-obra.json'; a.click();
+};
+
+/* ====================================================
+   BACKUP COMPLETO
+   ==================================================== */
+document.getElementById('dlg-backup').onclick=async()=>{
+  document.getElementById('dlg-backup').textContent='Generando…';
+  try{
+    // Traer datos frescos directamente de Supabase
+    const [fo, ob] = await Promise.all([
+      sb.from('cosmos_fotos').select('*').order('idx'),
+      sb.from('cosmos_obras').select('*').order('created_at')
+    ]);
+    const backup = {
+      generado: new Date().toISOString(),
+      version: 'cosmos-backup-v1',
+      cosmos_obras: ob.data||[],
+      cosmos_fotos: fo.data||[]
+    };
+    const b = new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = `cosmos-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+  }catch(e){ alert('Error al generar backup: '+e.message); }
+  document.getElementById('dlg-backup').textContent='Backup completo 💾';
+};
+
+/* ====================================================
+   ZIP POR OBRA
+   ==================================================== */
+document.getElementById('dlg-zip').onclick=()=>{
+  if(!window.JSZip){ alert('JSZip no cargó.'); return; }
+  if(!obras.length){ alert('No hay obras.'); return; }
+  const container = document.getElementById('dlg-zip-obras');
+  container.innerHTML='';
+  obras.forEach(o=>{
+    const fs = fotos.filter(f=>f.obra_id===o.id);
+    const btn = document.createElement('button');
+    btn.className='btn btn-s';
+    btn.style.margin='4px';
+    btn.innerHTML = `<span style="background:${o.color};width:10px;height:10px;border-radius:50%;display:inline-block"></span> ${o.name} (${fs.length})`;
+    btn.onclick=()=>{ document.getElementById('dlg-zip-select').close(); downloadZip(o, fs); };
+    container.appendChild(btn);
+  });
+  // Opción todo
+  const allBtn = document.createElement('button');
+  allBtn.className='btn'; allBtn.style.cssText='margin:4px;background:var(--panel);border:1px solid var(--line);color:var(--txt)';
+  allBtn.textContent=`Todas las obras (${fotos.filter(f=>f.obra_id).length} fotos)`;
+  allBtn.onclick=()=>{ document.getElementById('dlg-zip-select').close(); downloadZip(null, fotos.filter(f=>f.obra_id)); };
+  container.appendChild(allBtn);
+  document.getElementById('dlg-zip-select').showModal();
+};
+
+async function downloadZip(obra, fs){
+  if(!fs.length){ alert('No hay fotos para esta obra.'); return; }
+  const upText = document.getElementById('up-text');
+  const up = document.getElementById('upload-progress');
+  const upFill = document.getElementById('up-fill');
+  up.classList.add('show');
+  upText.textContent='Preparando ZIP…';
+
+  const zip = new JSZip();
+  let done=0;
+
+  for(const foto of fs){
+    const obraName = obra ? obra.name : (obraById(foto.obra_id)?.name||'obra');
+    const src = foto.full_url || foto.thumb_url || (foto.file?`thumbs/${String(foto.idx).padStart(3,'0')}.webp`:null);
+    if(!src){ done++; continue; }
+    try{
+      const res = await fetch(src);
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const ext = src.split('.').pop().split('?')[0] || 'jpg';
+      const safeName = obraName.replace(/[^a-z0-9_\-]/gi,'_');
+      const filename = `${safeName}_foto${String(foto.idx).padStart(3,'0')}.${ext}`;
+      zip.file(filename, blob);
+    }catch(e){
+      // Continuar con la siguiente foto
+    }
+    done++;
+    upFill.style.width=`${Math.round((done/fs.length)*100)}%`;
+    upText.textContent=`ZIP: ${done}/${fs.length}…`;
+  }
+
+  const zipBlob = await zip.generateAsync({type:'blob'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(zipBlob);
+  a.download = `cosmos-${obra?obra.name.replace(/[^a-z0-9_\-]/gi,'_'):'todas'}-${new Date().toISOString().slice(0,10)}.zip`;
+  a.click();
+  up.classList.remove('show');
+}
+
+/* ====================================================
+   PDF MEJORADO (logo + 2 por fila + portada + páginas)
+   ==================================================== */
+async function loadImgAsDataURL(src){
+  return new Promise(resolve=>{
+    const img = new Image();
+    img.crossOrigin='anonymous';
+    img.onload=()=>{
+      const c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
+      c.getContext('2d').drawImage(img,0,0);
+      resolve(c.toDataURL('image/jpeg',0.75));
+    };
+    img.onerror=()=>resolve(null);
+    img.src=src;
+  });
+}
+
+document.getElementById('dlg-pdf').onclick=async()=>{
+  if(!window.jspdf){ alert('jsPDF no cargó.'); return; }
+  const { jsPDF } = window.jspdf;
+  const btn = document.getElementById('dlg-pdf');
+  btn.textContent='Generando…'; btn.disabled=true;
+
+  const doc = new jsPDF({orientation:'portrait', unit:'mm', format:'a4'});
+  const PW=210, PH=297, M=14;
+  const now = new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'long',year:'numeric'});
+
+  // Cargar logo
+  const logoDataUrl = await loadImgAsDataURL('assets/cosmos-logo.png');
+
+  // Fotos 2 por fila, más grandes
+  const cols=2, thumbW=82, thumbH=62, gapX=8, gapY=10, rowH=thumbH+gapY+16;
+
+  let pageNum = 0;
+  const addPageNum = ()=>{
+    doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor('#999');
+    doc.text(`COSMOS Constructora · ${now}`, M, PH-6);
+    doc.text(`Pág. ${pageNum}`, PW-M, PH-6, {align:'right'});
+  };
+
+  let firstPage=true;
+
+  for(const obra of obras){
+    const fs = fotos.filter(f=>f.obra_id===obra.id).sort((a,b)=>a.idx-b.idx);
+    if(!fs.length) continue;
+    pageNum++;
+
+    if(!firstPage){ doc.addPage(); } firstPage=false;
+
+    // === PORTADA DE OBRA ===
+    // Banda de color superior
+    doc.setFillColor(obra.color||'#2820C9');
+    doc.rect(0,0,PW,38,'F');
+
+    // Logo (esquina sup derecha si existe)
+    if(logoDataUrl){
+      try{ doc.addImage(logoDataUrl,'PNG', PW-48, 4, 38, 25); }catch(e){}
+    }
+
+    // Nombre de obra
+    doc.setTextColor('#ffffff');
+    doc.setFontSize(22); doc.setFont('helvetica','bold');
+    doc.text(obra.name, M, 18, {maxWidth: PW-64});
+    doc.setFontSize(10); doc.setFont('helvetica','normal');
+    doc.text(`${fs.length} foto${fs.length!==1?'s':''} · Informe ${now}`, M, 28);
+
+    // Subtítulo gris bajo la banda
+    doc.setTextColor('#555');
+    doc.setFontSize(9);
+    doc.text('COSMOS Constructora — Registro fotográfico de obra', M, 44);
+
+    addPageNum();
+
+    // === FOTOS ===
+    let curY = 50;
+    let colPos = 0;
+
+    for(let i=0;i<fs.length;i++){
+      const col = colPos % cols;
+
+      if(col===0 && i!==0){
+        curY += rowH;
+        if(curY + rowH > PH - 14){
+          addPageNum(); doc.addPage(); pageNum++;
+          curY = M;
+          // Mini-header en páginas siguientes
+          doc.setFillColor(obra.color||'#2820C9');
+          doc.rect(0,0,PW,10,'F');
+          doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor('#fff');
+          doc.text(`${obra.name} (cont.)`, M, 7);
+          doc.setTextColor('#000');
+          curY = 14;
+          addPageNum();
+        }
+      }
+
+      const fx = M + col*(thumbW+gapX);
+      const fy = curY;
+
+      // Thumbnail
+      const src = fs[i].thumb_url || (fs[i].file?`thumbs/${String(fs[i].idx).padStart(3,'0')}.webp`:null);
+      if(src){
+        const durl = await loadImgAsDataURL(src);
+        if(durl){
+          try{ doc.addImage(durl,'JPEG', fx, fy, thumbW, thumbH); }catch(e){}
+        } else {
+          // Placeholder gris
+          doc.setFillColor('#ddd'); doc.rect(fx,fy,thumbW,thumbH,'F');
+        }
+      }
+
+      // Marco sutil
+      doc.setDrawColor('#ccc'); doc.setLineWidth(0.3);
+      doc.rect(fx, fy, thumbW, thumbH, 'S');
+
+      // Número
+      doc.setFillColor(20,20,50); doc.rect(fx, fy+thumbH-8, 30, 8, 'F');
+      doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor('#fff');
+      doc.text(`Foto #${fs[i].idx}`, fx+2, fy+thumbH-2);
+
+      // Descripción
+      doc.setTextColor('#333'); doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
+      if(fs[i].descripcion){
+        const lines = doc.splitTextToSize(fs[i].descripcion, thumbW);
+        doc.text(lines.slice(0,2).join('\n')+(lines.length>2?'…':''), fx, fy+thumbH+6);
+      } else {
+        doc.setTextColor('#aaa');
+        doc.text('Sin descripción', fx, fy+thumbH+6);
+      }
+
+      colPos++;
+    }
+
+    addPageNum();
+  }
+
+  doc.save(`cosmos-informe-${now.replace(/\s+/g,'-')}.pdf`);
+  btn.textContent='Generar PDF 📄'; btn.disabled=false;
+};
+
+/* ====================================================
+   BOTONES GLOBALES
+   ==================================================== */
+document.getElementById('btn-upload').onclick=()=>document.getElementById('file-input').click();
+document.getElementById('file-input').onchange=(e)=>{
+  if(e.target.files.length) uploadFiles(e.target.files);
+  e.target.value='';
+};
+
+document.getElementById('btn-reset').onclick=async()=>{
+  if(!confirm('¿Vaciar todas las asignaciones?\n\nLas fotos quedan sin clasificar, pero se conservan las descripciones.')) return;
+  if(!confirm('Confirmá de nuevo: se borrarán TODAS las asignaciones de obra.')) return;
+  // Guardar mapa previo para undo
+  const prevMap = Object.fromEntries(fotos.filter(f=>f.obra_id).map(f=>[f.id,f.obra_id]));
+  setSync('saving');
+  try{
+    // Solo limpiar obra_id — NUNCA descripcion
+    const {error} = await sb.from('cosmos_fotos').update({obra_id:null}).neq('id','00000000-0000-0000-0000-000000000000');
+    if(error) throw error;
+    fotos = fotos.map(f=>({...f,obra_id:null,cosmos_obras:null}));
+    saveCache(); render(); setSync('ok');
+    showUndo(`Asignaciones vaciadas (${Object.keys(prevMap).length} fotos)`, async()=>{
+      // Restaurar lote por obra
+      const groups = {};
+      for(const [id,oId] of Object.entries(prevMap)){ (groups[oId]=groups[oId]||[]).push(id); }
+      for(const [oId,ids] of Object.entries(groups)){
+        await sb.from('cosmos_fotos').update({obra_id:oId}).in('id',ids);
+        ids.forEach(id=>{ const f=fotos.find(x=>x.id===id); if(f){ f.obra_id=oId; f.cosmos_obras=obras.find(o=>o.id===oId)||null; } });
+      }
+      saveCache(); render();
+    });
+  }catch(e){ setSync('off'); alert('Error al vaciar: '+e.message); }
+};
+
+document.getElementById('newobra-add').onclick=()=>{
+  const i=document.getElementById('newobra-input'); addObra(i.value); i.value=''; i.focus();
+};
+document.getElementById('newobra-input').onkeydown=(e)=>{
+  if(e.key==='Enter'){ addObra(e.target.value); document.getElementById('newobra-input').value=''; }
+};
+
+/* ====================================================
+   INIT
+   ==================================================== */
 render();
-if(window.supabase){ sb=window.supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:3}}}); setSync(''); loadCloud(); subscribe(); }
-else setSync('off');
-window.addEventListener('online',()=>{ if(sb){ loadCloud(); } });
+
+if(window.supabase){
+  sb = window.supabase.createClient(SB_URL, SB_KEY, {realtime:{params:{eventsPerSecond:3}}});
+  setSync('');
+  loadAll().then(()=>subscribe());
+} else {
+  setSync('off');
+  loadCache(); render();
+}
+
+window.addEventListener('online', ()=>{ if(sb) loadAll(); });
+window.addEventListener('offline', ()=>setSync('off'));
+
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
