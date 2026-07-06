@@ -46,6 +46,10 @@ header h1{font-size:16px;margin:0;font-weight:800}
 .opill.active{border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .opill .c{font-size:12px;opacity:.85;font-weight:600}
 .opill .x{opacity:.45;font-weight:800;font-size:13px;padding:0 2px}
+.opill .info-btn{opacity:.55;font-size:13px;padding:2px 3px;border-radius:50%}
+.opill .info-btn:hover{opacity:1}
+.opill .no-desc-dot{width:6px;height:6px;border-radius:50%;background:var(--coral);flex-shrink:0;opacity:.75}
+.opill.active .no-desc-dot{background:#fff}
 .newobra{display:flex;align-items:center;border:2px dashed var(--line);border-radius:30px;overflow:hidden}
 .newobra input{border:none;background:transparent;color:var(--txt);padding:9px 14px;font-size:16px;width:150px;outline:none}
 .newobra button{border:none;background:var(--cobalt);color:#fff;font-size:18px;font-weight:800;padding:0 16px;align-self:stretch;cursor:pointer;min-height:44px}
@@ -148,6 +152,48 @@ dialog::backdrop{background:rgba(7,8,26,.7)}
 .dlg-b{padding:18px 20px;max-height:62vh;overflow:auto}
 textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.5;resize:vertical}
 .dlg-actions{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+
+/* EXPORT MENU (consolidado) */
+.export-menu-wrap{position:relative}
+.export-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;display:none;flex-direction:column;gap:2px;min-width:230px;z-index:60;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.export-menu.show{display:flex}
+.export-menu button{width:100%;text-align:left;background:none;border:none;color:var(--txt);padding:11px 12px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:44px}
+.export-menu button:hover{background:rgba(124,92,255,.12)}
+.export-menu button.primary{color:var(--teal);font-weight:800}
+.export-menu button.danger{color:var(--coral)}
+.export-menu hr{border:none;border-top:1px solid var(--line);margin:5px 4px}
+
+/* FICHA DE OBRA */
+.ficha-overlay{position:fixed;inset:0;z-index:110;background:rgba(7,8,26,.92);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .2s}
+.ficha-overlay.open{opacity:1;pointer-events:all}
+.ficha-header{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px 12px;flex-shrink:0;border-bottom:1px solid var(--line)}
+.ficha-header .ficha-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.ficha-header input.ficha-name{flex:1;background:none;border:none;color:var(--txt);font-size:18px;font-weight:800;outline:none;padding:6px 4px;border-radius:6px}
+.ficha-header input.ficha-name:focus{background:var(--panel)}
+.ficha-body{flex:1;overflow-y:auto;padding:16px}
+.ficha-section{margin-bottom:22px}
+.ficha-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);font-weight:700;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.ficha-desc{width:100%;min-height:110px;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;resize:vertical;outline:none}
+.ficha-desc:focus{border-color:var(--teal)}
+.ficha-desc-status{font-size:11px;color:var(--mute);text-align:right;margin-top:5px;min-height:14px}
+.ficha-cover{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ficha-cover-img{width:120px;height:90px;border-radius:10px;object-fit:cover;background:var(--panel);flex-shrink:0}
+.ficha-cover-empty{width:120px;height:90px;border-radius:10px;background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center;flex-shrink:0}
+.ficha-cover-picker{display:none;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:10px;max-height:220px;overflow-y:auto}
+.ficha-cover-picker.show{display:grid}
+.ficha-cover-picker img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.ficha-cover-picker img:hover{border-color:var(--teal)}
+.ficha-switch-row{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ficha-switch{position:relative;width:46px;height:26px;flex-shrink:0}
+.ficha-switch input{opacity:0;width:0;height:0}
+.ficha-switch .track{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.2s;cursor:pointer}
+.ficha-switch .track::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.ficha-switch input:checked + .track{background:var(--teal)}
+.ficha-switch input:checked + .track::before{transform:translateX(20px)}
+.ficha-meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ficha-count{font-size:13px;color:var(--mute)}
+.ficha-count b{color:var(--txt)}
+.ficha-empty-hint{background:rgba(17,181,160,.08);border:1px dashed var(--teal);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--txt);line-height:1.5}
 </style>
 </head>
 <body>
@@ -158,9 +204,20 @@ textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(-
   <span class="sync" id="sync"><span class="d"></span><span id="sync-t">conectando…</span></span>
   <span class="prog">· <b id="prog">0</b>/<span id="total">0</span></span>
   <div class="hdr-actions">
-    <button class="btn-x" id="btn-reset" style="min-height:44px">Vaciar asignaciones</button>
     <button class="btn btn-s" id="btn-upload">Subir 📷</button>
-    <button class="btn btn-p" id="btn-export">Exportar ⬇</button>
+    <div class="export-menu-wrap">
+      <button class="btn btn-p" id="btn-export-menu">Exportar ▾</button>
+      <div class="export-menu" id="export-menu" role="menu" aria-label="Opciones de exportación">
+        <button class="primary" id="menu-export-web" role="menuitem">🌐 Exportar para web</button>
+        <hr>
+        <button id="menu-pdf" role="menuitem">📄 Generar PDF</button>
+        <button id="menu-zip" role="menuitem">📦 ZIP por obra</button>
+        <button id="menu-backup" role="menuitem">💾 Backup completo</button>
+        <button id="menu-resumen" role="menuitem">📋 Resumen (texto)</button>
+        <hr>
+        <button class="danger" id="menu-reset" role="menuitem">🗑 Vaciar asignaciones</button>
+      </div>
+    </div>
   </div>
   <input type="file" id="file-input" accept="image/*" multiple aria-label="Seleccionar fotos para subir">
 </header>
@@ -193,6 +250,48 @@ textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(-
   <button class="btn btn-s" id="sel-mover-btn">Mover a ▾</button>
   <button class="btn btn-danger" id="sel-quitar-btn">Quitar</button>
   <button class="btn-x" id="sel-cancel-btn" style="min-height:44px">Cancelar</button>
+</div>
+
+<!-- FICHA DE OBRA -->
+<div class="ficha-overlay" id="ficha" role="dialog" aria-modal="true" aria-label="Ficha de obra">
+  <div class="ficha-header">
+    <span class="ficha-dot" id="ficha-dot"></span>
+    <input class="ficha-name" id="ficha-name" aria-label="Nombre de la obra">
+    <button class="btn-x" id="ficha-close" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="ficha-body">
+    <div class="ficha-section" id="ficha-empty-hint-wrap" style="display:none">
+      <div class="ficha-empty-hint">💡 Escribí la descripción de esta obra tal como querés que aparezca en la web. Elegí una foto de portada y activá "Mostrar en la web" cuando esté lista.</div>
+    </div>
+
+    <div class="ficha-section">
+      <div class="ficha-label">Descripción para la web</div>
+      <textarea class="ficha-desc" id="ficha-desc" placeholder="Contá la obra como querés que aparezca en la web…"></textarea>
+      <div class="ficha-desc-status" id="ficha-desc-status"></div>
+    </div>
+
+    <div class="ficha-section">
+      <div class="ficha-label">Foto de portada</div>
+      <div class="ficha-cover" id="ficha-cover"></div>
+      <button class="btn" style="background:var(--panel);border:1px solid var(--line);color:var(--txt);margin-top:10px" id="ficha-cover-toggle">Elegir portada</button>
+      <div class="ficha-cover-picker" id="ficha-cover-picker"></div>
+    </div>
+
+    <div class="ficha-section">
+      <div class="ficha-switch-row">
+        <span>Mostrar en la web</span>
+        <label class="ficha-switch">
+          <input type="checkbox" id="ficha-publicada">
+          <span class="track"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="ficha-section ficha-meta-row">
+      <span class="ficha-count" id="ficha-count"></span>
+      <button class="btn btn-s" id="ficha-ver-fotos">Ver fotos de esta obra</button>
+    </div>
+  </div>
 </div>
 
 <!-- LIGHTBOX -->
@@ -229,14 +328,17 @@ textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(-
 
 <!-- EXPORT DIALOG -->
 <dialog id="dlg-export">
-  <div class="dlg-h"><span>Exportar</span><button class="btn-x" onclick="document.getElementById('dlg-export').close()">Cerrar ✕</button></div>
+  <div class="dlg-h"><span>Resumen</span><button class="btn-x" onclick="document.getElementById('dlg-export').close()">Cerrar ✕</button></div>
   <div class="dlg-b"><textarea class="export-txt" id="dlg-text" readonly></textarea></div>
   <div class="dlg-actions">
     <button class="btn btn-p" id="dlg-json">Descargar JSON</button>
-    <button class="btn btn-s" id="dlg-pdf">Generar PDF 📄</button>
-    <button class="btn" style="background:var(--panel);border:1px solid var(--line);color:var(--txt)" id="dlg-backup">Backup completo 💾</button>
-    <button class="btn" style="background:var(--panel);border:1px solid var(--line);color:var(--txt)" id="dlg-zip">ZIP por obra 📦</button>
   </div>
+</dialog>
+
+<!-- EXPORT WEB DIALOG -->
+<dialog id="dlg-web">
+  <div class="dlg-h"><span>Exportar para web</span><button class="btn-x" onclick="document.getElementById('dlg-web').close()">Cerrar ✕</button></div>
+  <div class="dlg-b" id="dlg-web-body"></div>
 </dialog>
 
 <!-- ZIP obra selector dialog -->
@@ -290,6 +392,7 @@ function showUndo(msg, fn){
   clearTimeout(undoTimer);
   undoFn = fn;
   document.getElementById('undo-msg').textContent = msg;
+  document.getElementById('undo-btn').style.display = '';
   const toast = document.getElementById('undo-toast');
   toast.classList.add('show');
   undoTimer = setTimeout(hideUndo, 6000);
@@ -301,6 +404,17 @@ function hideUndo(){
 document.getElementById('undo-btn').onclick=()=>{
   if(undoFn){ undoFn(); hideUndo(); }
 };
+
+// Toast informativo sin acción (reemplaza alerts bloqueantes que no son confirmaciones destructivas)
+function showToast(msg, ms){
+  clearTimeout(undoTimer);
+  undoFn = null;
+  document.getElementById('undo-msg').textContent = msg;
+  document.getElementById('undo-btn').style.display = 'none';
+  const toast = document.getElementById('undo-toast');
+  toast.classList.add('show');
+  undoTimer = setTimeout(hideUndo, ms||3500);
+}
 
 /* ====================================================
    SYNC INDICATOR
@@ -318,7 +432,7 @@ async function loadAll(){
   if(!sb){ loadCache(); render(); return; }
   try{
     const [fo, ob] = await Promise.all([
-      sb.from('cosmos_fotos').select('*, cosmos_obras(*)').order('idx'),
+      sb.from('cosmos_fotos').select('*, cosmos_obras!cosmos_fotos_obra_id_fkey(*)').order('idx'),
       sb.from('cosmos_obras').select('*').order('created_at')
     ]);
     if(fo.error) throw fo.error;
@@ -348,11 +462,11 @@ function subscribe(){
 async function handleFotoChange(payload){
   const {eventType, new:n, old:o} = payload;
   if(eventType==='INSERT'){
-    const {data} = await sb.from('cosmos_fotos').select('*, cosmos_obras(*)').eq('id',n.id).single();
+    const {data} = await sb.from('cosmos_fotos').select('*, cosmos_obras!cosmos_fotos_obra_id_fkey(*)').eq('id',n.id).single();
     // Deduplicar por id (guard anti-doble con push optimista)
     if(data && !fotos.find(f=>f.id===data.id)){ fotos.push(data); fotos.sort((a,b)=>a.idx-b.idx); }
   } else if(eventType==='UPDATE'){
-    const {data} = await sb.from('cosmos_fotos').select('*, cosmos_obras(*)').eq('id',n.id).single();
+    const {data} = await sb.from('cosmos_fotos').select('*, cosmos_obras!cosmos_fotos_obra_id_fkey(*)').eq('id',n.id).single();
     if(data){ const i=fotos.findIndex(f=>f.id===n.id); if(i>=0) fotos[i]=data; }
   } else if(eventType==='DELETE'){
     fotos = fotos.filter(f=>f.id!==o.id);
@@ -382,15 +496,34 @@ async function addObra(name){
   name=(name||'').trim(); if(!name) return;
   const color = COLORS[obras.length % COLORS.length];
   const id = 'o'+Date.now().toString(36);
-  obras.push({id, name, color});
+  obras.push({id, name, color, descripcion:null, cover_foto_id:null, publicada:true});
   activeObra = id;
   saveCache(); render();
   setSync('saving');
   try{
-    const {error} = await sb.from('cosmos_obras').insert({id,name,color});
+    const {error} = await sb.from('cosmos_obras').insert({id,name,color,publicada:true});
     if(error) throw error;
     setSync('ok');
   }catch(e){ setSync('off'); }
+}
+
+async function setCoverFoto(obraId, fotoId){
+  const o = obraById(obraId); if(!o) return;
+  o.cover_foto_id = fotoId;
+  saveCache(); render(); renderLightbox();
+  if(document.getElementById('ficha').classList.contains('open') && fichaObraId===obraId) renderFicha();
+  setSync('saving');
+  const {error} = await sb.from('cosmos_obras').update({cover_foto_id:fotoId}).eq('id',obraId);
+  setSync(error?'off':'ok');
+}
+
+async function setObraField(obraId, field, value){
+  const o = obraById(obraId); if(!o) return;
+  o[field] = value;
+  saveCache(); render();
+  setSync('saving');
+  const {error} = await sb.from('cosmos_obras').update({[field]:value}).eq('id',obraId);
+  setSync(error?'off':'ok');
 }
 
 async function delObra(id){
@@ -585,7 +718,7 @@ async function compressImage(file, maxPx, quality, outputType='image/jpeg'){
 }
 
 async function uploadFiles(files){
-  if(!sb){ alert('Sin conexión a Supabase — no se pueden subir fotos.'); return; }
+  if(!sb){ showToast('Sin conexión a Supabase — no se pueden subir fotos.'); return; }
   const arr = Array.from(files);
   if(!arr.length) return;
 
@@ -631,9 +764,9 @@ async function uploadFiles(files){
         .insert({ file:file.name, thumb_url:thumbUrl, full_url:fullUrl, obra_id:activeObra||null, is_upload:true });
       if(e3) throw e3;
 
-      // Readback separado (GET con embed sí funciona en esta instancia)
+      // Readback separado (FK explícita — evita PGRST201 con la FK ambigua de cover_foto_id)
       const {data:inserted, error:e4} = await sb.from('cosmos_fotos')
-        .select('*, cosmos_obras(*)')
+        .select('*, cosmos_obras!cosmos_fotos_obra_id_fkey(*)')
         .eq('full_url', fullUrl)
         .single();
       if(e4) throw e4;
@@ -717,9 +850,12 @@ function render(){
     if(activeObra===o.id) el.style.background = o.color;
     el.setAttribute('role','button');
     el.setAttribute('aria-pressed', activeObra===o.id?'true':'false');
-    el.innerHTML = `<span class="c" style="color:${activeObra===o.id?'#fff':o.color}">●</span>${o.name} <span class="c">${cnt}</span><span class="x" title="Borrar obra">✕</span>`;
+    const faltaDesc = !o.descripcion;
+    el.innerHTML = `<span class="c" style="color:${activeObra===o.id?'#fff':o.color}">●</span>${o.name} <span class="c">${cnt}</span>${faltaDesc?'<span class="no-desc-dot" title="Falta descripción para la web"></span>':''}<button class="info-btn" title="Ver ficha de la obra" aria-label="Ver ficha de ${o.name}">ⓘ</button><span class="x" title="Borrar obra">✕</span>`;
     el.onclick=(e)=>{
       if(e.target.classList.contains('x')){ delObra(o.id); return; }
+      if(e.target.classList.contains('info-btn')){ openFicha(o.id); return; }
+      // Tap normal en la pill sigue activando/desactivando (no rompe el flujo de clasificar)
       activeObra = activeObra===o.id ? null : o.id;
       render();
     };
@@ -870,9 +1006,19 @@ function renderLightbox(){
     chipsContainer.appendChild(chip);
   });
 
-  // Acciones (solo borrar para uploads)
+  // Acciones
   const acts = document.getElementById('lb-actions');
   acts.innerHTML='';
+  if(foto.obra_id){
+    const bcov = document.createElement('button');
+    bcov.className='btn';
+    bcov.style.cssText='background:var(--panel);border:1px solid var(--line);color:var(--txt)';
+    const isCover = obraById(foto.obra_id)?.cover_foto_id === foto.id;
+    bcov.textContent = isCover ? '★ Es la portada' : '☆ Usar como portada';
+    bcov.disabled = isCover;
+    bcov.onclick=()=>setCoverFoto(foto.obra_id, foto.id);
+    acts.appendChild(bcov);
+  }
   if(foto.is_upload){
     const bdel = document.createElement('button');
     bdel.className='btn btn-danger';
@@ -958,6 +1104,130 @@ document.getElementById('lb-desc').addEventListener('input', e=>{
 });
 
 /* ====================================================
+   FICHA DE OBRA
+   ==================================================== */
+let fichaObraId = null;
+let fichaDescPending = null; // { obraId, value, timer }
+
+function openFicha(obraId){
+  flushFichaDescPending();
+  fichaObraId = obraId;
+  renderFicha();
+  const f = document.getElementById('ficha');
+  f.classList.add('open');
+  f.setAttribute('aria-hidden','false');
+  document.getElementById('ficha-close').focus();
+  document.addEventListener('keydown', fichaKeyHandler);
+}
+
+function closeFicha(){
+  flushFichaDescPending();
+  const f = document.getElementById('ficha');
+  f.classList.remove('open');
+  f.setAttribute('aria-hidden','true');
+  document.removeEventListener('keydown', fichaKeyHandler);
+  document.getElementById('ficha-cover-picker').classList.remove('show');
+  fichaObraId = null;
+}
+
+function fichaKeyHandler(e){ if(e.key==='Escape') closeFicha(); }
+
+async function flushFichaDescPending(){
+  if(!fichaDescPending) return;
+  clearTimeout(fichaDescPending.timer);
+  const {obraId, value} = fichaDescPending;
+  fichaDescPending = null;
+  await setObraField(obraId, 'descripcion', value||null);
+}
+
+function renderFicha(){
+  const o = obraById(fichaObraId); if(!o) return;
+  document.getElementById('ficha-dot').style.background = o.color;
+  document.getElementById('ficha-name').value = o.name;
+
+  document.getElementById('ficha-empty-hint-wrap').style.display = (!o.descripcion) ? 'block' : 'none';
+
+  const ta = document.getElementById('ficha-desc');
+  if(!fichaDescPending || fichaDescPending.obraId !== fichaObraId){
+    ta.value = o.descripcion || '';
+    document.getElementById('ficha-desc-status').textContent = '';
+  }
+
+  // Portada
+  const fs = fotos.filter(f=>f.obra_id===o.id).sort((a,b)=>a.idx-b.idx);
+  const coverFoto = o.cover_foto_id ? fotos.find(f=>f.id===o.cover_foto_id) : fs[0];
+  const coverWrap = document.getElementById('ficha-cover');
+  coverWrap.innerHTML='';
+  if(coverFoto){
+    const src = coverFoto.thumb_url || (coverFoto.file?`thumbs/${String(coverFoto.idx).padStart(3,'0')}.webp`:'');
+    coverWrap.innerHTML = `<img class="ficha-cover-img" src="${src}" alt="Portada de ${o.name}">`;
+  } else {
+    coverWrap.innerHTML = `<div class="ficha-cover-empty">Sin fotos<br>todavía</div>`;
+  }
+
+  // Switch publicada
+  document.getElementById('ficha-publicada').checked = o.publicada !== false;
+
+  // Contador
+  document.getElementById('ficha-count').innerHTML = `<b>${fs.length}</b> foto${fs.length!==1?'s':''} en esta obra`;
+}
+
+document.getElementById('ficha-close').onclick = closeFicha;
+
+document.getElementById('ficha-name').addEventListener('change', e=>{
+  const val = e.target.value.trim();
+  if(val && fichaObraId) setObraField(fichaObraId, 'name', val);
+});
+
+document.getElementById('ficha-desc').addEventListener('input', e=>{
+  const capturedObraId = fichaObraId;
+  const value = e.target.value;
+  const o = obraById(capturedObraId); if(o) o.descripcion = value;
+  document.getElementById('ficha-desc-status').textContent = 'Guardando…';
+  document.getElementById('ficha-empty-hint-wrap').style.display = value.trim() ? 'none' : 'block';
+
+  if(fichaDescPending) clearTimeout(fichaDescPending.timer);
+  const timer = setTimeout(async()=>{
+    fichaDescPending = null;
+    await setObraField(capturedObraId, 'descripcion', value||null);
+    if(fichaObraId === capturedObraId){
+      document.getElementById('ficha-desc-status').textContent = 'Guardado ✓';
+      setTimeout(()=>{ if(fichaObraId===capturedObraId) document.getElementById('ficha-desc-status').textContent=''; },2000);
+    }
+  }, 600);
+  fichaDescPending = { obraId: capturedObraId, value, timer };
+});
+
+document.getElementById('ficha-publicada').addEventListener('change', e=>{
+  if(fichaObraId) setObraField(fichaObraId, 'publicada', e.target.checked);
+});
+
+document.getElementById('ficha-cover-toggle').onclick = ()=>{
+  const picker = document.getElementById('ficha-cover-picker');
+  const showing = picker.classList.toggle('show');
+  if(!showing) return;
+  const o = obraById(fichaObraId); if(!o) return;
+  const fs = fotos.filter(f=>f.obra_id===o.id).sort((a,b)=>a.idx-b.idx);
+  picker.innerHTML = fs.length ? '' : '<span style="color:var(--mute);font-size:13px">Esta obra todavía no tiene fotos.</span>';
+  fs.forEach(f=>{
+    const src = f.thumb_url || (f.file?`thumbs/${String(f.idx).padStart(3,'0')}.webp`:'');
+    const img = document.createElement('img');
+    img.src = src; img.alt = `Foto ${f.idx}`; img.loading='lazy';
+    img.onclick = ()=>{ setCoverFoto(o.id, f.id); picker.classList.remove('show'); };
+    picker.appendChild(img);
+  });
+};
+
+document.getElementById('ficha-ver-fotos').onclick = ()=>{
+  if(!fichaObraId) return;
+  filterMode = fichaObraId;
+  activeObra = fichaObraId;
+  closeFicha();
+  render();
+  document.getElementById('grid').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+};
+
+/* ====================================================
    BÚSQUEDA
    ==================================================== */
 document.getElementById('search-input').addEventListener('input', e=>{
@@ -985,15 +1255,15 @@ function buildExportData(){
   };
 }
 
-document.getElementById('btn-export').onclick=()=>{
-  if(!obras.length){ alert('Todavía no hay obras.'); return; }
+function showResumen(){
+  if(!obras.length){ showToast('Todavía no hay obras.'); return; }
   const d = buildExportData();
   let t='RESUMEN\n\n';
   d.obras.forEach(o=>{ t+=`■ ${o.obra}: ${o.cantidad} fotos\n  Nº ${o.numeros.join(', ')||'—'}\n\n`; });
   t+=`Sin clasificar: ${d.sinClasificar}`;
   document.getElementById('dlg-text').value = t;
   document.getElementById('dlg-export').showModal();
-};
+}
 
 document.getElementById('dlg-json').onclick=()=>{
   const d = buildExportData();
@@ -1002,10 +1272,79 @@ document.getElementById('dlg-json').onclick=()=>{
 };
 
 /* ====================================================
+   EXPORT PARA WEB (el export principal del nuevo flujo)
+   ==================================================== */
+const SITE_BASE_URL = 'https://cosmos-organizador-app.vercel.app/';
+function slugify(str){
+  return (str||'').toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g,'') // sin acentos
+    .replace(/[^a-z0-9\s-]/g,'').trim()
+    .replace(/\s+/g,'-').replace(/-+/g,'-');
+}
+function toAbsoluteUrl(url){
+  if(!url) return null;
+  if(/^https?:\/\//i.test(url)) return url;
+  return SITE_BASE_URL + url.replace(/^\.?\//,'');
+}
+
+function buildWebExport(){
+  const excluded = [];
+  const obrasWeb = obras
+    .filter(o=>{
+      if(o.publicada===false){ excluded.push(`${o.name} (despublicada)`); return false; }
+      if(!o.descripcion){ excluded.push(`${o.name} (sin descripción)`); return false; }
+      return true;
+    })
+    .map((o, i)=>{
+      const fs = fotos.filter(f=>f.obra_id===o.id).sort((a,b)=>a.idx-b.idx);
+      const coverFoto = o.cover_foto_id ? fotos.find(f=>f.id===o.cover_foto_id) : fs[0];
+      const coverSrc = coverFoto ? (coverFoto.full_url || coverFoto.thumb_url || (coverFoto.file?`thumbs/${String(coverFoto.idx).padStart(3,'0')}.webp`:null)) : null;
+      return {
+        id: o.id,
+        nombre: o.name,
+        slug: slugify(o.name),
+        descripcion: o.descripcion,
+        color: o.color,
+        publicada: true,
+        orden: o.orden ?? i,
+        cover: { url: toAbsoluteUrl(coverSrc) },
+        fotos: fs.map(f=>({
+          idx: f.idx,
+          url: toAbsoluteUrl(f.full_url || f.thumb_url || (f.file?`thumbs/${String(f.idx).padStart(3,'0')}.webp`:null)),
+          descripcion: f.descripcion || null
+        }))
+      };
+    });
+  return { data:{ generado:new Date().toISOString(), obras:obrasWeb }, excluded };
+}
+
+document.getElementById('menu-export-web').onclick=()=>{
+  document.getElementById('export-menu').classList.remove('show');
+  const {data, excluded} = buildWebExport();
+  const body = document.getElementById('dlg-web-body');
+  body.innerHTML = `
+    <p style="margin:0 0 12px;font-size:14px;line-height:1.5">
+      <b style="color:var(--teal)">${data.obras.length}</b> obra${data.obras.length!==1?'s':''} lista${data.obras.length!==1?'s':''} para publicar.
+    </p>
+    ${excluded.length ? `<div style="background:rgba(234,42,65,.1);border:1px solid var(--coral);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--txt);margin-bottom:14px;line-height:1.5">
+      <b style="color:var(--coral)">⚠ Quedaron afuera (${excluded.length}):</b><br>${excluded.join('<br>')}
+    </div>` : ''}
+    <button class="btn btn-p" id="btn-download-web-json" style="width:100%">Descargar cosmos-web-content.json</button>
+  `;
+  document.getElementById('btn-download-web-json').onclick=()=>{
+    const b = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const a = document.createElement('a'); a.href=URL.createObjectURL(b); a.download='cosmos-web-content.json'; a.click();
+  };
+  document.getElementById('dlg-web').showModal();
+};
+
+/* ====================================================
    BACKUP COMPLETO
    ==================================================== */
-document.getElementById('dlg-backup').onclick=async()=>{
-  document.getElementById('dlg-backup').textContent='Generando…';
+async function generarBackup(){
+  const btn = document.getElementById('menu-backup');
+  const label = btn.textContent;
+  btn.textContent='Generando…';
   try{
     // Traer datos frescos directamente de Supabase
     const [fo, ob] = await Promise.all([
@@ -1023,16 +1362,16 @@ document.getElementById('dlg-backup').onclick=async()=>{
     a.href = URL.createObjectURL(b);
     a.download = `cosmos-backup-${new Date().toISOString().slice(0,10)}.json`;
     a.click();
-  }catch(e){ alert('Error al generar backup: '+e.message); }
-  document.getElementById('dlg-backup').textContent='Backup completo 💾';
-};
+  }catch(e){ showToast('Error al generar backup: '+e.message, 5000); }
+  btn.textContent=label;
+}
 
 /* ====================================================
    ZIP POR OBRA
    ==================================================== */
-document.getElementById('dlg-zip').onclick=()=>{
-  if(!window.JSZip){ alert('JSZip no cargó.'); return; }
-  if(!obras.length){ alert('No hay obras.'); return; }
+function abrirZipSelector(){
+  if(!window.JSZip){ showToast('JSZip no cargó.'); return; }
+  if(!obras.length){ showToast('No hay obras.'); return; }
   const container = document.getElementById('dlg-zip-obras');
   container.innerHTML='';
   obras.forEach(o=>{
@@ -1051,10 +1390,10 @@ document.getElementById('dlg-zip').onclick=()=>{
   allBtn.onclick=()=>{ document.getElementById('dlg-zip-select').close(); downloadZip(null, fotos.filter(f=>f.obra_id)); };
   container.appendChild(allBtn);
   document.getElementById('dlg-zip-select').showModal();
-};
+}
 
 async function downloadZip(obra, fs){
-  if(!fs.length){ alert('No hay fotos para esta obra.'); return; }
+  if(!fs.length){ showToast('No hay fotos para esta obra.'); return; }
   const upText = document.getElementById('up-text');
   const up = document.getElementById('upload-progress');
   const upFill = document.getElementById('up-fill');
@@ -1117,10 +1456,11 @@ async function loadImgAsDataURL(src){
   });
 }
 
-document.getElementById('dlg-pdf').onclick=async()=>{
-  if(!window.jspdf){ alert('jsPDF no cargó.'); return; }
+async function generarPDF(){
+  if(!window.jspdf){ showToast('jsPDF no cargó.'); return; }
   const { jsPDF } = window.jspdf;
-  const btn = document.getElementById('dlg-pdf');
+  const btn = document.getElementById('menu-pdf');
+  const btnLabel = btn.textContent;
   btn.textContent='Generando…'; btn.disabled=true;
 
   const doc = new jsPDF({orientation:'portrait', unit:'mm', format:'a4'});
@@ -1237,8 +1577,8 @@ document.getElementById('dlg-pdf').onclick=async()=>{
   }
 
   doc.save(`cosmos-informe-${now.replace(/\s+/g,'-')}.pdf`);
-  btn.textContent='Generar PDF 📄'; btn.disabled=false;
-};
+  btn.textContent=btnLabel; btn.disabled=false;
+}
 
 /* ====================================================
    BOTONES GLOBALES
@@ -1249,7 +1589,25 @@ document.getElementById('file-input').onchange=(e)=>{
   e.target.value='';
 };
 
-document.getElementById('btn-reset').onclick=async()=>{
+/* ====================================================
+   MENÚ EXPORT CONSOLIDADO
+   ==================================================== */
+document.getElementById('btn-export-menu').onclick=(e)=>{
+  e.stopPropagation();
+  document.getElementById('export-menu').classList.toggle('show');
+};
+document.addEventListener('click',(e)=>{
+  if(!e.target.closest('#btn-export-menu') && !e.target.closest('#export-menu')){
+    document.getElementById('export-menu').classList.remove('show');
+  }
+});
+document.getElementById('menu-pdf').onclick=()=>{ document.getElementById('export-menu').classList.remove('show'); generarPDF(); };
+document.getElementById('menu-zip').onclick=()=>{ document.getElementById('export-menu').classList.remove('show'); abrirZipSelector(); };
+document.getElementById('menu-backup').onclick=()=>{ document.getElementById('export-menu').classList.remove('show'); generarBackup(); };
+document.getElementById('menu-resumen').onclick=()=>{ document.getElementById('export-menu').classList.remove('show'); showResumen(); };
+document.getElementById('menu-reset').onclick=()=>{ document.getElementById('export-menu').classList.remove('show'); vaciarAsignaciones(); };
+
+async function vaciarAsignaciones(){
   if(!confirm('¿Vaciar todas las asignaciones?\n\nLas fotos quedan sin clasificar, pero se conservan las descripciones.')) return;
   if(!confirm('Confirmá de nuevo: se borrarán TODAS las asignaciones de obra.')) return;
   // Guardar mapa previo para undo
@@ -1271,8 +1629,8 @@ document.getElementById('btn-reset').onclick=async()=>{
       }
       saveCache(); render();
     });
-  }catch(e){ setSync('off'); alert('Error al vaciar: '+e.message); }
-};
+  }catch(e){ setSync('off'); showToast('Error al vaciar: '+e.message, 5000); }
+}
 
 document.getElementById('newobra-add').onclick=()=>{
   const i=document.getElementById('newobra-input'); addObra(i.value); i.value=''; i.focus();
