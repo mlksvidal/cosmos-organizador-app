@@ -42,11 +42,12 @@ header h1{font-size:16px;margin:0;font-weight:800}
 /* OBRAS */
 .obras{position:sticky;top:54px;z-index:25;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .obras .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);font-weight:700}
-.opill{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:30px;cursor:pointer;font-size:14px;font-weight:700;border:2px solid var(--line);background:var(--bg);transition:.15s;min-height:44px}
+.opill{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:30px;cursor:pointer;font-size:14px;font-weight:700;border:2px solid var(--line);background:var(--bg);transition:.15s;min-height:44px;max-width:70vw}
 .opill.active{border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.3)}
-.opill .c{font-size:12px;opacity:.85;font-weight:600}
-.opill .x{opacity:.45;font-weight:800;font-size:13px;padding:0 2px}
-.opill .info-btn{opacity:.55;font-size:13px;padding:2px 3px;border-radius:50%}
+.opill .opill-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.opill .c{font-size:12px;opacity:.85;font-weight:600;flex-shrink:0}
+.opill .x{opacity:.45;font-weight:800;font-size:13px;flex-shrink:0;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;margin:-10px -8px -10px -2px}
+.opill .info-btn{opacity:.55;font-size:13px;border-radius:50%;flex-shrink:0;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;margin:-10px -6px}
 .opill .info-btn:hover{opacity:1}
 .opill .no-desc-dot{width:6px;height:6px;border-radius:50%;background:var(--coral);flex-shrink:0;opacity:.75}
 .opill.active .no-desc-dot{background:#fff}
@@ -100,7 +101,7 @@ header h1{font-size:16px;margin:0;font-weight:800}
 .sel-mode .card .sel-check{display:flex}
 .card.selected .sel-check{background:var(--teal);border-color:var(--teal)}
 .card.selected .sel-check::after{content:'✓'}
-.sel-bar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px;flex-wrap:wrap}
+.sel-bar{position:fixed;bottom:calc(56px + env(safe-area-inset-bottom));left:0;right:0;z-index:65;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px;display:none;align-items:center;gap:10px;flex-wrap:wrap}
 .sel-bar.show{display:flex}
 .sel-bar .sel-count{font-size:14px;font-weight:700;flex:1}
 .sel-obra-menu{position:absolute;bottom:calc(100% + 8px);left:16px;right:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:none;flex-wrap:wrap;gap:8px;z-index:41;max-height:220px;overflow-y:auto}
@@ -194,54 +195,150 @@ textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(-
 .ficha-count{font-size:13px;color:var(--mute)}
 .ficha-count b{color:var(--txt)}
 .ficha-empty-hint{background:rgba(17,181,160,.08);border:1px dashed var(--teal);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--txt);line-height:1.5}
+
+/* ICONOS SVG (inline, sin emojis) */
+.icon{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* BOTTOM NAV (tabs) */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:70;background:rgba(15,16,35,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 4px 8px;background:none;border:none;color:var(--mute);cursor:pointer;font-size:11px;font-weight:700;min-height:56px}
+.nav-tab .icon{width:23px;height:23px}
+.nav-tab.active{color:var(--teal)}
+.view{display:none}
+.view.active{display:block}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+
+/* FAB SUBIR */
+.fab-upload{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:45;height:52px;padding:0 20px 0 18px;border-radius:30px;background:var(--cobalt);color:#fff;border:none;box-shadow:0 8px 24px rgba(40,32,201,.5);cursor:pointer;display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800}
+.fab-upload:active{transform:scale(.94)}
+.fab-upload .icon{width:22px;height:22px;flex-shrink:0}
+.fab-upload.hidden{display:none}
+
+/* VISTA OBRAS */
+.obras-view-header{padding:16px 16px 10px}
+.btn-nueva-obra{width:100%;background:var(--cobalt);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
+.obras-cards{padding:4px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.obra-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;gap:0;transition:.15s;text-align:left}
+.obra-card:active{transform:scale(.985)}
+.obra-card-cover{width:96px;height:96px;flex-shrink:0;object-fit:cover;background:var(--bg)}
+.obra-card-cover-empty{width:96px;height:96px;flex-shrink:0;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.obra-card-body{flex:1;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.obra-card-name{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+.obra-card-name .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.obra-card-count{font-size:12.5px;color:var(--mute)}
+.obra-card-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:20px;width:fit-content}
+.obra-card-badge.ready{background:rgba(52,211,153,.15);color:#34D399}
+.obra-card-badge.missing{background:rgba(234,42,65,.15);color:var(--coral)}
+.obras-empty{text-align:center;color:var(--mute);padding:60px 24px;font-size:14px;line-height:1.6}
+
+/* BANNER GUÍA (vista Fotos) */
+.guide-banner{margin:10px 16px 0;padding:12px 14px;border-radius:12px;background:rgba(40,32,201,.12);border:1px solid rgba(124,92,255,.35);font-size:13.5px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.guide-banner .icon{margin-top:1px;color:var(--cobalt)}
+.guide-banner.working{background:rgba(17,181,160,.1);border-color:rgba(17,181,160,.4)}
+.guide-banner.working .icon{color:var(--teal)}
+.guide-banner b{font-weight:800}
+
+/* TAB AYUDA */
+.ayuda-view{padding:16px 16px 32px;max-width:640px;margin:0 auto}
+.ayuda-intro{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:20px;font-size:14px;line-height:1.6}
+.ayuda-step{display:flex;gap:14px;margin-bottom:22px}
+.ayuda-step-num{width:34px;height:34px;border-radius:50%;background:var(--cobalt);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.ayuda-step-body{flex:1;padding-top:4px}
+.ayuda-step-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ayuda-step-title .icon{color:var(--teal);width:18px;height:18px}
+.ayuda-step-text{font-size:14px;line-height:1.65;color:var(--txt)}
+.ayuda-step-text b{color:var(--teal)}
+.ayuda-step-text ol,.ayuda-step-text ul{margin:8px 0 0;padding-left:20px}
+.ayuda-step-text li{margin-bottom:4px}
+.btn-reabrir-bienvenida{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+
+/* BIENVENIDA */
+.welcome-overlay{position:fixed;inset:0;z-index:200;background:rgba(7,8,26,.94);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.welcome-overlay.open{opacity:1;pointer-events:all}
+.welcome-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px 24px;max-width:400px;width:100%;text-align:center}
+.welcome-card .icon{width:48px;height:48px;color:var(--teal);margin-bottom:14px}
+.welcome-card h2{margin:0 0 14px;font-size:19px;font-weight:800}
+.welcome-card p{margin:0 0 24px;font-size:14.5px;line-height:1.6;color:var(--txt);text-align:left}
+.welcome-card p b{color:var(--teal)}
+.welcome-actions{display:flex;flex-direction:column;gap:10px}
 </style>
 </head>
 <body>
 <a href="#grid" style="position:absolute;left:-9999px;top:4px;padding:8px 14px;background:var(--cobalt);color:#fff;border-radius:8px;font-weight:700;z-index:999" onfocus="this.style.left='16px'" onblur="this.style.left='-9999px'">Ir al contenido</a>
 
 <header>
-  <h1>📐 Fotos por obra</h1>
+  <h1 id="view-title">Fotos COSMOS</h1>
   <span class="sync" id="sync"><span class="d"></span><span id="sync-t">conectando…</span></span>
-  <span class="prog">· <b id="prog">0</b>/<span id="total">0</span></span>
+  <span class="prog" id="prog-wrap">· <b id="prog">0</b>/<span id="total">0</span></span>
   <div class="hdr-actions">
-    <button class="btn btn-s" id="btn-upload">Subir 📷</button>
     <div class="export-menu-wrap">
-      <button class="btn btn-p" id="btn-export-menu">Exportar ▾</button>
+      <button class="btn btn-p" id="btn-export-menu">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3M12 15l-4-4M12 15l4-4"/><path d="M4 17v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        Exportar
+        <svg class="icon" viewBox="0 0 24 24" style="width:.75em;height:.75em"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
       <div class="export-menu" id="export-menu" role="menu" aria-label="Opciones de exportación">
-        <button class="primary" id="menu-export-web" role="menuitem">🌐 Exportar para web</button>
+        <button class="primary" id="menu-export-web" role="menuitem"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>Exportar para la web</button>
         <hr>
-        <button id="menu-pdf" role="menuitem">📄 Generar PDF</button>
-        <button id="menu-zip" role="menuitem">📦 ZIP por obra</button>
-        <button id="menu-backup" role="menuitem">💾 Backup completo</button>
-        <button id="menu-resumen" role="menuitem">📋 Resumen (texto)</button>
+        <button id="menu-pdf" role="menuitem"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Generar PDF</button>
+        <button id="menu-zip" role="menuitem"><svg class="icon" viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1z"/><path d="M10 12h4"/></svg>ZIP por obra</button>
+        <button id="menu-backup" role="menuitem"><svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Backup completo</button>
+        <button id="menu-resumen" role="menuitem"><svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Resumen (texto)</button>
         <hr>
-        <button class="danger" id="menu-reset" role="menuitem">🗑 Vaciar asignaciones</button>
+        <button class="danger" id="menu-reset" role="menuitem"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/></svg>Vaciar asignaciones</button>
       </div>
     </div>
   </div>
   <input type="file" id="file-input" accept="image/*" multiple aria-label="Seleccionar fotos para subir">
 </header>
 
-<div class="obras" role="region" aria-label="Obras">
-  <span class="lbl">Obras</span>
-  <div id="obras-list" style="display:contents"></div>
-  <div class="newobra">
-    <input id="newobra-input" placeholder="Nueva obra…" aria-label="Nombre nueva obra" />
-    <button id="newobra-add" title="Crear obra" aria-label="Crear obra">+</button>
+<!-- VISTA: FOTOS -->
+<div class="view active" id="view-fotos">
+  <div class="obras" role="region" aria-label="Obras">
+    <span class="lbl">Obras</span>
+    <div id="obras-list" style="display:contents"></div>
+    <div class="newobra">
+      <input id="newobra-input" placeholder="Nueva obra…" aria-label="Nombre nueva obra" />
+      <button id="newobra-add" title="Crear obra" aria-label="Crear obra">+</button>
+    </div>
   </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <input type="search" id="search-input" placeholder="Buscar por descripción o nº de foto…" aria-label="Buscar fotos" />
+      <button class="clear-search" id="clear-search" aria-label="Limpiar búsqueda">✕</button>
+    </div>
+    <div class="filter-chips" id="filter-chips" role="group" aria-label="Filtros"></div>
+  </div>
+
+  <div class="guide-banner" id="guide-banner">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span id="guide-banner-text"></span>
+  </div>
+
+  <div class="status" id="status" role="status"></div>
+  <div class="result-count" id="result-count"></div>
+  <div class="grid" id="grid" role="main"></div>
+
+  <button class="fab-upload" id="btn-upload" aria-label="Subir fotos">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    Subir
+  </button>
 </div>
 
-<div class="toolbar">
-  <div class="search-wrap">
-    <input type="search" id="search-input" placeholder="Buscar por descripción o nº de foto…" aria-label="Buscar fotos" />
-    <button class="clear-search" id="clear-search" aria-label="Limpiar búsqueda">✕</button>
+<!-- VISTA: OBRAS -->
+<div class="view" id="view-obras">
+  <div class="obras-view-header">
+    <button class="btn-nueva-obra" id="btn-nueva-obra-view">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Nueva obra
+    </button>
   </div>
-  <div class="filter-chips" id="filter-chips" role="group" aria-label="Filtros"></div>
+  <div class="obras-cards" id="obras-cards"></div>
 </div>
 
-<div class="status" id="status" role="status"></div>
-<div class="result-count" id="result-count"></div>
-<div class="grid" id="grid" role="main"></div>
+<!-- VISTA: AYUDA -->
+<div class="view" id="view-ayuda"></div>
 
 <!-- BARRA SELECCIÓN MÚLTIPLE -->
 <div class="sel-bar" id="sel-bar" role="toolbar" aria-label="Selección múltiple">
@@ -257,23 +354,28 @@ textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(-
   <div class="ficha-header">
     <span class="ficha-dot" id="ficha-dot"></span>
     <input class="ficha-name" id="ficha-name" aria-label="Nombre de la obra">
-    <button class="btn-x" id="ficha-close" aria-label="Cerrar">✕</button>
+    <button class="btn-x" id="ficha-close" aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="ficha-body">
     <div class="ficha-section" id="ficha-empty-hint-wrap" style="display:none">
-      <div class="ficha-empty-hint">💡 Escribí la descripción de esta obra tal como querés que aparezca en la web. Elegí una foto de portada y activá "Mostrar en la web" cuando esté lista.</div>
+      <div class="ficha-empty-hint"><svg class="icon" viewBox="0 0 24 24" style="color:var(--teal)"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.5.4.8 1 .8 1.7v.6h6.4v-.6c0-.7.3-1.3.8-1.7A7 7 0 0 0 12 2z"/></svg> Escribí la descripción, elegí la portada y activá "Mostrar en la web" cuando esté lista.</div>
     </div>
 
     <div class="ficha-section">
-      <div class="ficha-label">Descripción para la web</div>
-      <textarea class="ficha-desc" id="ficha-desc" placeholder="Contá la obra como querés que aparezca en la web…"></textarea>
+      <div class="ficha-label">Descripción para la página web</div>
+      <textarea class="ficha-desc" id="ficha-desc" placeholder="Contá esta obra como querés que la lean los clientes…"></textarea>
       <div class="ficha-desc-status" id="ficha-desc-status"></div>
+      <div style="font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.5">Este texto es lo que se va a mostrar de esta obra en la página web de COSMOS.</div>
     </div>
 
     <div class="ficha-section">
       <div class="ficha-label">Foto de portada</div>
       <div class="ficha-cover" id="ficha-cover"></div>
-      <button class="btn" style="background:var(--panel);border:1px solid var(--line);color:var(--txt);margin-top:10px" id="ficha-cover-toggle">Elegir portada</button>
+      <button class="btn" style="background:var(--panel);border:1px solid var(--line);color:var(--txt);margin-top:10px" id="ficha-cover-toggle">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Elegir portada
+      </button>
+      <div style="font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.5">Es la primera imagen que se ve de esta obra en la web.</div>
       <div class="ficha-cover-picker" id="ficha-cover-picker"></div>
     </div>
 
@@ -287,9 +389,19 @@ textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(-
       </div>
     </div>
 
+    <div class="ficha-section">
+      <button class="btn btn-p" id="ficha-guardar" style="width:100%;justify-content:center;font-size:15px">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        Guardar
+      </button>
+    </div>
+
     <div class="ficha-section ficha-meta-row">
       <span class="ficha-count" id="ficha-count"></span>
-      <button class="btn btn-s" id="ficha-ver-fotos">Ver fotos de esta obra</button>
+      <button class="btn btn-s" id="ficha-ver-fotos">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Ver las fotos de esta obra
+      </button>
     </div>
   </div>
 </div>
@@ -298,7 +410,7 @@ textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(-
 <div class="lb-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista de foto">
   <div class="lb-header">
     <div class="lb-info"><b id="lb-num">#0</b> <span id="lb-file"></span></div>
-    <button class="btn-x" id="lb-close" aria-label="Cerrar">✕</button>
+    <button class="btn-x" id="lb-close" aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="lb-img-wrap" id="lb-img-wrap">
     <img id="lb-img" src="" alt="Foto en grande">
@@ -346,6 +458,39 @@ textarea.export-txt{width:100%;min-height:260px;background:var(--bg);color:var(-
   <div class="dlg-h"><span>Descargar ZIP</span><button class="btn-x" onclick="document.getElementById('dlg-zip-select').close()">Cerrar ✕</button></div>
   <div class="dlg-b" id="dlg-zip-obras"></div>
 </dialog>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" role="tablist" aria-label="Navegación principal">
+  <button class="nav-tab active" id="tab-fotos" role="tab" aria-selected="true">
+    <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    Fotos
+  </button>
+  <button class="nav-tab" id="tab-obras" role="tab" aria-selected="false">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1M10 21v-4h4v4"/></svg>
+    Obras
+  </button>
+  <button class="nav-tab" id="tab-ayuda" role="tab" aria-selected="false">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg>
+    Ayuda
+  </button>
+</nav>
+
+<!-- BIENVENIDA PRIMERA VEZ -->
+<div class="welcome-overlay" id="welcome-overlay">
+  <div class="welcome-card">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1M10 21v-4h4v4"/></svg>
+    <h2>Hola — bienvenida a Fotos COSMOS</h2>
+    <p>Esta app sirve para 2 cosas:</p>
+    <p style="margin-top:-16px">
+      <b>1)</b> Ordenar las fotos de obra por obra.<br><br>
+      <b>2)</b> Escribir la descripción de cada obra para que se muestre en la página web.
+    </p>
+    <div class="welcome-actions">
+      <button class="btn btn-p" id="welcome-ver-ayuda" style="justify-content:center">Ver cómo se usa</button>
+      <button class="btn" style="background:var(--panel);border:1px solid var(--line);color:var(--txt);justify-content:center" id="welcome-empezar">Empezar</button>
+    </div>
+  </div>
+</div>
 
 <!-- CDN libs -->
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -428,16 +573,33 @@ function setSync(s){
 /* ====================================================
    CARGA DESDE SUPABASE
    ==================================================== */
+// PostgREST corta en 1000 filas por default — paginar en loop con .range() hasta agotar.
+const PAGE_SIZE = 1000;
+async function fetchAllRows(tableName, selectExpr, orderCol){
+  let all = [];
+  let offset = 0;
+  while(true){
+    const {data, error} = await sb.from(tableName)
+      .select(selectExpr)
+      .order(orderCol)
+      .range(offset, offset + PAGE_SIZE - 1);
+    if(error) throw error;
+    all = all.concat(data || []);
+    if(!data || data.length < PAGE_SIZE) break; // última página
+    offset += PAGE_SIZE;
+  }
+  return all;
+}
+
 async function loadAll(){
   if(!sb){ loadCache(); render(); return; }
   try{
     const [fo, ob] = await Promise.all([
-      sb.from('cosmos_fotos').select('*, cosmos_obras!cosmos_fotos_obra_id_fkey(*)').order('idx'),
+      fetchAllRows('cosmos_fotos', '*, cosmos_obras!cosmos_fotos_obra_id_fkey(*)', 'idx'),
       sb.from('cosmos_obras').select('*').order('created_at')
     ]);
-    if(fo.error) throw fo.error;
     if(ob.error) throw ob.error;
-    fotos = fo.data || [];
+    fotos = fo || [];
     obras = ob.data || [];
     saveCache();
     setSync('ok');
@@ -612,6 +774,7 @@ function updateSelBar(){
   const bar = document.getElementById('sel-bar');
   bar.classList.toggle('show', selModeActive);
   document.getElementById('sel-count').textContent = `${selectedIds.size} seleccionada${selectedIds.size!==1?'s':''}`;
+  document.getElementById('btn-upload').classList.toggle('hidden', selModeActive);
 }
 
 async function batchMove(targetObraId){
@@ -851,7 +1014,7 @@ function render(){
     el.setAttribute('role','button');
     el.setAttribute('aria-pressed', activeObra===o.id?'true':'false');
     const faltaDesc = !o.descripcion;
-    el.innerHTML = `<span class="c" style="color:${activeObra===o.id?'#fff':o.color}">●</span>${o.name} <span class="c">${cnt}</span>${faltaDesc?'<span class="no-desc-dot" title="Falta descripción para la web"></span>':''}<button class="info-btn" title="Ver ficha de la obra" aria-label="Ver ficha de ${o.name}">ⓘ</button><span class="x" title="Borrar obra">✕</span>`;
+    el.innerHTML = `<span class="c" style="color:${activeObra===o.id?'#fff':o.color}">●</span><span class="opill-name">${o.name}</span> <span class="c">${cnt}</span>${faltaDesc?'<span class="no-desc-dot" title="Falta descripción para la web"></span>':''}<button class="info-btn" title="Ver ficha de la obra" aria-label="Ver ficha de ${o.name}">ⓘ</button><span class="x" title="Borrar obra">✕</span>`;
     el.onclick=(e)=>{
       if(e.target.classList.contains('x')){ delObra(o.id); return; }
       if(e.target.classList.contains('info-btn')){ openFicha(o.id); return; }
@@ -874,16 +1037,13 @@ function render(){
     fc.appendChild(btn);
   });
 
-  // Status
+  // Status — solo el toggle; la guía de qué hacer vive en el guide-banner
   const s = document.getElementById('status');
-  const a = obraById(activeObra);
-  s.className = 'status'+(a?'':' empty-state');
-  s.innerHTML = (a
-    ? `<span class="dot" style="background:${a.color}"></span>Tocá las fotos de <span class="big" style="color:${a.color}">${a.name}</span>.`
-    : selModeActive ? `<span style="color:var(--teal);font-weight:800">${selectedIds.size} seleccionadas</span>`
-    : `⬆ Creá o elegí una obra. Long-press para selección múltiple.`)
-    + `<label class="toggle"><input type="checkbox" id="hd" ${hideDone?'checked':''}> Ocultar clasificadas</label>`;
+  s.className = 'status';
+  s.innerHTML = `<label class="toggle"><input type="checkbox" id="hd" ${hideDone?'checked':''}> Ocultar las que ya están organizadas</label>`;
   document.getElementById('hd').onchange=(e)=>{ hideDone=e.target.checked; render(); };
+
+  renderGuideBanner();
 
   // Grid
   const visible = getVisibleFotos();
@@ -893,8 +1053,8 @@ function render(){
   if(!visible.length){
     const e = document.createElement('div'); e.className='empty';
     if(searchQ) e.textContent='Sin resultados para "'+searchQ+'".';
-    else if(hideDone) e.textContent='🎉 ¡Todas clasificadas! Destildá "ocultar" para revisar.';
-    else if(filterMode==='unassigned') e.textContent='No hay fotos sin clasificar.';
+    else if(hideDone) e.textContent='¡Ya están todas organizadas! Destildá "ocultar" para revisar.';
+    else if(filterMode==='unassigned') e.textContent='No hay fotos sin organizar.';
     else e.textContent='No hay fotos.';
     g.appendChild(e); return;
   }
@@ -913,10 +1073,10 @@ function render(){
         <div class="ck">✓</div>
         <div class="nm">${ob?ob.name:''}</div>
       </div>
-      ${foto.descripcion ? '<div class="desc-badge" title="Tiene descripción">📝</div>' : ''}
+      ${foto.descripcion ? '<div class="desc-badge" title="Tiene descripción"><svg class="icon" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></div>' : ''}
       <div class="sel-check"></div>
       <div class="card-tap" role="button" aria-label="${selModeActive?'Seleccionar':'Asignar'} foto ${foto.idx}" tabindex="0"></div>
-      <button class="zoom-btn" aria-label="Ver foto ${foto.idx} en grande">🔍</button>
+      <button class="zoom-btn" aria-label="Ver foto ${foto.idx} en grande"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
     `;
 
     // Long-press para entrar en modo selección
@@ -939,6 +1099,9 @@ function render(){
 
     g.appendChild(c);
   });
+
+  // Mantener sincronizada la vista Obras si está activa (realtime, undo, etc. desde otra vista)
+  if(typeof currentTab!=='undefined' && currentTab==='obras') renderObrasView();
 }
 
 function flash(){
@@ -1014,7 +1177,8 @@ function renderLightbox(){
     bcov.className='btn';
     bcov.style.cssText='background:var(--panel);border:1px solid var(--line);color:var(--txt)';
     const isCover = obraById(foto.obra_id)?.cover_foto_id === foto.id;
-    bcov.textContent = isCover ? '★ Es la portada' : '☆ Usar como portada';
+    const starIcon = `<svg class="icon" viewBox="0 0 24 24" ${isCover?'fill="currentColor"':''}><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21 7.5 13.5 2 9h7z"/></svg>`;
+    bcov.innerHTML = isCover ? `${starIcon} Es la portada` : `${starIcon} Usar como portada`;
     bcov.disabled = isCover;
     bcov.onclick=()=>setCoverFoto(foto.obra_id, foto.id);
     acts.appendChild(bcov);
@@ -1022,7 +1186,7 @@ function renderLightbox(){
   if(foto.is_upload){
     const bdel = document.createElement('button');
     bdel.className='btn btn-danger';
-    bdel.textContent='Borrar foto 🗑';
+    bdel.innerHTML='<svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/></svg>Borrar foto';
     bdel.onclick=()=>deleteFoto(foto.id);
     acts.appendChild(bdel);
   }
@@ -1223,8 +1387,8 @@ document.getElementById('ficha-ver-fotos').onclick = ()=>{
   filterMode = fichaObraId;
   activeObra = fichaObraId;
   closeFicha();
+  switchTab('fotos');
   render();
-  document.getElementById('grid').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 };
 
 /* ====================================================
@@ -1346,16 +1510,16 @@ async function generarBackup(){
   const label = btn.textContent;
   btn.textContent='Generando…';
   try{
-    // Traer datos frescos directamente de Supabase
+    // Traer datos frescos directamente de Supabase — paginado (red de seguridad, no puede quedar truncado)
     const [fo, ob] = await Promise.all([
-      sb.from('cosmos_fotos').select('*').order('idx'),
+      fetchAllRows('cosmos_fotos', '*', 'idx'),
       sb.from('cosmos_obras').select('*').order('created_at')
     ]);
     const backup = {
       generado: new Date().toISOString(),
       version: 'cosmos-backup-v1',
       cosmos_obras: ob.data||[],
-      cosmos_fotos: fo.data||[]
+      cosmos_fotos: fo||[]
     };
     const b = new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
     const a = document.createElement('a');
@@ -1640,6 +1804,257 @@ document.getElementById('newobra-input').onkeydown=(e)=>{
 };
 
 /* ====================================================
+   NAVEGACIÓN POR PESTAÑAS
+   ==================================================== */
+let currentTab = 'fotos';
+const TAB_TITLES = { fotos:'Fotos COSMOS', obras:'Obras', ayuda:'Ayuda' };
+
+function switchTab(tab){
+  currentTab = tab;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+tab).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  document.getElementById('tab-'+tab).classList.add('active');
+  document.getElementById('tab-'+tab).setAttribute('aria-selected','true');
+  document.getElementById('view-title').textContent = TAB_TITLES[tab];
+  document.getElementById('prog-wrap').style.display = tab==='fotos' ? '' : 'none';
+  if(tab==='obras') renderObrasView();
+  if(tab==='ayuda') renderAyudaView();
+  window.scrollTo({top:0});
+}
+
+document.getElementById('tab-fotos').onclick = ()=>switchTab('fotos');
+document.getElementById('tab-obras').onclick = ()=>switchTab('obras');
+document.getElementById('tab-ayuda').onclick  = ()=>switchTab('ayuda');
+
+/* ====================================================
+   BANNER GUÍA (vista Fotos)
+   ==================================================== */
+function renderGuideBanner(){
+  const banner = document.getElementById('guide-banner');
+  const text = document.getElementById('guide-banner-text');
+  banner.classList.toggle('working', !!activeObra);
+  if(selModeActive){
+    text.innerHTML = `Elegiste <b>${selectedIds.size}</b> foto${selectedIds.size!==1?'s':''}. Usá <b>Mover a</b> abajo para pasarlas todas juntas a otra obra.`;
+  } else if(activeObra){
+    const a = obraById(activeObra);
+    text.innerHTML = `Estás cargando fotos a <b style="color:${a?a.color:'var(--teal)'}">${a?a.name:''}</b>. Tocá cada foto de esta obra. Tocá de nuevo para sacarla.`;
+  } else if(!obras.length){
+    text.innerHTML = `Primero creá una obra en la pestaña <b>Obras</b>.`;
+  } else {
+    text.innerHTML = `Para organizar: tocá una obra arriba y después tocá sus fotos.`;
+  }
+}
+
+/* ====================================================
+   VISTA OBRAS (tarjetas grandes)
+   ==================================================== */
+function renderObrasView(){
+  const container = document.getElementById('obras-cards');
+  container.innerHTML = '';
+  if(!obras.length){
+    container.innerHTML = `<div class="obras-empty">Todavía no hay obras.<br>Tocá <b>Nueva obra</b> arriba para crear la primera.</div>`;
+    return;
+  }
+  obras.forEach(o=>{
+    const fs = fotos.filter(f=>f.obra_id===o.id);
+    const coverFoto = o.cover_foto_id ? fotos.find(f=>f.id===o.cover_foto_id) : fs[0];
+    const coverSrc = coverFoto ? (coverFoto.thumb_url || (coverFoto.file?`thumbs/${String(coverFoto.idx).padStart(3,'0')}.webp`:'')) : '';
+    const hasDesc = !!o.descripcion;
+
+    const card = document.createElement('div');
+    card.className = 'obra-card';
+    card.setAttribute('role','button');
+    card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label', `Ver ficha de ${o.name}`);
+
+    const coverHtml = coverSrc
+      ? `<img class="obra-card-cover" src="${coverSrc}" alt="Portada de ${o.name}">`
+      : `<div class="obra-card-cover-empty"><svg class="icon" viewBox="0 0 24 24" style="width:28px;height:28px"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>`;
+
+    const badgeHtml = hasDesc
+      ? `<span class="obra-card-badge ready"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Descripción lista</span>`
+      : `<span class="obra-card-badge missing"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Falta la descripción</span>`;
+
+    card.innerHTML = `
+      ${coverHtml}
+      <div class="obra-card-body">
+        <div class="obra-card-name"><span class="dot" style="background:${o.color}"></span>${o.name}</div>
+        <div class="obra-card-count">${fs.length} foto${fs.length!==1?'s':''}</div>
+        ${badgeHtml}
+      </div>
+    `;
+    const openThisFicha = ()=>{ switchTab_fromObras(); openFicha(o.id); };
+    card.onclick = openThisFicha;
+    card.onkeydown = (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openThisFicha(); } };
+    container.appendChild(card);
+  });
+}
+function switchTab_fromObras(){ /* no-op: la ficha se abre como overlay encima, no hace falta cambiar de tab */ }
+
+document.getElementById('btn-nueva-obra-view').onclick = ()=>{
+  const nombre = prompt('Nombre de la nueva obra:');
+  if(nombre && nombre.trim()){ addObra(nombre.trim()); renderObrasView(); }
+};
+
+/* ====================================================
+   GUARDAR (ficha de obra) — confirmación explícita
+   ==================================================== */
+document.getElementById('ficha-guardar').onclick = async ()=>{
+  if(!fichaObraId) return;
+  const btn = document.getElementById('ficha-guardar');
+  const label = btn.innerHTML;
+  btn.disabled = true;
+  await flushFichaDescPending();
+  // También aseguramos que el nombre editado se guarde si cambió
+  const nameVal = document.getElementById('ficha-name').value.trim();
+  const o = obraById(fichaObraId);
+  if(o && nameVal && nameVal !== o.name) await setObraField(fichaObraId, 'name', nameVal);
+  btn.disabled = false;
+  showToast('Guardado ✓', 2500);
+  closeFicha();
+  if(currentTab==='obras') renderObrasView();
+};
+
+/* ====================================================
+   TAB AYUDA — contenido completo
+   ==================================================== */
+function renderAyudaView(){
+  const el = document.getElementById('view-ayuda');
+  el.innerHTML = `
+    <div class="ayuda-view">
+      <div class="ayuda-intro">
+        <b>¿Qué es esta app?</b><br>
+        Sirve para ordenar las fotos de las obras por obra y escribir las descripciones que después se publican en la página web de COSMOS.
+      </div>
+
+      <div class="ayuda-step">
+        <div class="ayuda-step-num">1</div>
+        <div class="ayuda-step-body">
+          <div class="ayuda-step-title"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Crear una obra</div>
+          <div class="ayuda-step-text">
+            <ol>
+              <li>Andá a la pestaña <b>Obras</b>.</li>
+              <li>Tocá el botón <b>Nueva obra</b>.</li>
+              <li>Escribí el nombre (por ejemplo, el nombre del cliente o del barrio) y confirmá.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="ayuda-step">
+        <div class="ayuda-step-num">2</div>
+        <div class="ayuda-step-body">
+          <div class="ayuda-step-title"><svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Escribir la descripción de una obra</div>
+          <div class="ayuda-step-text">
+            <ol>
+              <li>En la pestaña <b>Obras</b>, tocá la tarjeta de la obra que querés describir.</li>
+              <li>Escribí el texto en el cuadro <b>Descripción para la página web</b>.</li>
+              <li>Tocá <b>Guardar</b>.</li>
+            </ol>
+            Ese texto es justo lo que se va a leer en la página web sobre esa obra — escribilo como si se lo estuvieras contando a un cliente.
+          </div>
+        </div>
+      </div>
+
+      <div class="ayuda-step">
+        <div class="ayuda-step-num">3</div>
+        <div class="ayuda-step-body">
+          <div class="ayuda-step-title"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Elegir la foto de portada</div>
+          <div class="ayuda-step-text">
+            Dentro de la ficha de la obra, tocá <b>Elegir portada</b> y elegí la foto que mejor represente la obra. Es la primera imagen que ve la gente en la web.
+          </div>
+        </div>
+      </div>
+
+      <div class="ayuda-step">
+        <div class="ayuda-step-num">4</div>
+        <div class="ayuda-step-body">
+          <div class="ayuda-step-title"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Organizar las fotos en sus obras</div>
+          <div class="ayuda-step-text">
+            <ol>
+              <li>En la pestaña <b>Fotos</b>, tocá la obra en la que querés cargar fotos (queda marcada).</li>
+              <li>Tocá cada foto que sea de esa obra. Se marca con un tilde.</li>
+              <li>Para sacar una foto de la obra, tocala de nuevo.</li>
+              <li>Para mover muchas fotos juntas: dejá el dedo apretado sobre una foto hasta que aparezca la selección, elegí las demás, y usá <b>Mover a</b> abajo de la pantalla.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="ayuda-step">
+        <div class="ayuda-step-num">5</div>
+        <div class="ayuda-step-body">
+          <div class="ayuda-step-title"><svg class="icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Subir fotos nuevas</div>
+          <div class="ayuda-step-text">
+            Tocá el botón <b>Subir</b> (arriba, en Fotos). Desde el celular podés sacar una foto nueva con la cámara o elegir de la galería. Si primero tocás la obra donde querés que queden, las fotos que subas van directo a esa obra.
+          </div>
+        </div>
+      </div>
+
+      <div class="ayuda-step">
+        <div class="ayuda-step-num">6</div>
+        <div class="ayuda-step-body">
+          <div class="ayuda-step-title"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Ver una foto grande y escribirle un comentario</div>
+          <div class="ayuda-step-text">
+            Tocá la lupa en la esquina de cualquier foto para verla más grande. Ahí podés escribir un comentario — es opcional, y sirve como pie de foto cuando se muestra en la web.
+          </div>
+        </div>
+      </div>
+
+      <div class="ayuda-step">
+        <div class="ayuda-step-num">7</div>
+        <div class="ayuda-step-body">
+          <div class="ayuda-step-title"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>Mandar todo a la página web</div>
+          <div class="ayuda-step-text">
+            Cuando ya escribiste las descripciones y elegiste las portadas de las obras que querés publicar:
+            <ol>
+              <li>Tocá el botón <b>Exportar</b> (arriba de la pantalla).</li>
+              <li>Elegí <b>Exportar para la web</b>.</li>
+              <li>Se descarga un archivo que se le pasa al diseñador de la página web — él lo usa para actualizar el sitio.</li>
+            </ol>
+            Solo se incluyen las obras que tienen descripción escrita y están marcadas para "Mostrar en la web".
+          </div>
+        </div>
+      </div>
+
+      <div class="ayuda-step">
+        <div class="ayuda-step-num">8</div>
+        <div class="ayuda-step-body">
+          <div class="ayuda-step-title"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Si te equivocás</div>
+          <div class="ayuda-step-text">
+            Después de mover o asignar una foto aparece un aviso abajo con el botón <b>Deshacer</b> — tocalo y vuelve todo para atrás. No se pierde nada: las fotos nunca se borran solas, solo cambian de obra. Si buscás una foto en particular, usá la barra de búsqueda en la pestaña Fotos (podés buscar por número o por lo que escribiste en el comentario).
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-reabrir-bienvenida" id="btn-reabrir-bienvenida">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1M10 21v-4h4v4"/></svg>
+        Ver la pantalla de bienvenida de nuevo
+      </button>
+    </div>
+  `;
+  document.getElementById('btn-reabrir-bienvenida').onclick = openWelcome;
+}
+
+/* ====================================================
+   BIENVENIDA PRIMERA VEZ
+   ==================================================== */
+const WELCOME_KEY = 'cosmos-org-welcome-seen';
+function openWelcome(){
+  document.getElementById('welcome-overlay').classList.add('open');
+}
+function closeWelcome(){
+  document.getElementById('welcome-overlay').classList.remove('open');
+  try{ localStorage.setItem(WELCOME_KEY, '1'); }catch(e){}
+}
+document.getElementById('welcome-empezar').onclick = closeWelcome;
+document.getElementById('welcome-ver-ayuda').onclick = ()=>{
+  closeWelcome();
+  switchTab('ayuda');
+};
+
+/* ====================================================
    INIT
    ==================================================== */
 render();
@@ -1657,6 +2072,11 @@ window.addEventListener('online', ()=>{ if(sb) loadAll(); });
 window.addEventListener('offline', ()=>setSync('off'));
 
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// Bienvenida primera vez
+try{
+  if(!localStorage.getItem(WELCOME_KEY)) openWelcome();
+}catch(e){}
 </script>
 </body>
 </html>

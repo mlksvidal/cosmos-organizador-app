@@ -1,5 +1,5 @@
 // Service worker — Organizador COSMOS (offline-first para la app y las fotos)
-const CACHE = 'cosmos-org-v4';
+const CACHE = 'cosmos-org-v5';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png',
