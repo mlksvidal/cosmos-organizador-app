@@ -266,6 +266,18 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <body>
 <a href="#grid" style="position:absolute;left:-9999px;top:4px;padding:8px 14px;background:var(--cobalt);color:#fff;border-radius:8px;font-weight:700;z-index:999" onfocus="this.style.left='16px'" onblur="this.style.left='-9999px'">Ir al contenido</a>
 
+<!-- Gate de acceso: la clave se pide una sola vez por dispositivo (la sesión queda guardada) -->
+<div id="gate" hidden style="position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px">
+  <form id="gate-form" style="width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 22px;text-align:center">
+    <img src="icon-192.png" alt="" width="64" height="64" style="border-radius:14px;margin-bottom:12px">
+    <h2 style="margin:0 0 6px;font-size:18px">Fotos COSMOS</h2>
+    <p style="margin:0 0 18px;color:var(--mute);font-size:14px;line-height:1.5">Ingresá la clave de acceso. Se pide una sola vez en este dispositivo.</p>
+    <input id="gate-pass" type="password" autocomplete="current-password" placeholder="Clave de acceso" style="width:100%;min-height:48px;background:var(--bg);color:var(--txt);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;outline:none;margin-bottom:12px">
+    <button type="submit" class="btn btn-p" id="gate-btn" style="width:100%;justify-content:center;font-size:15px">Entrar</button>
+    <p id="gate-err" style="margin:12px 0 0;color:var(--coral);font-size:13px;min-height:18px" role="alert"></p>
+  </form>
+</div>
+
 <header>
   <h1 id="view-title">Fotos COSMOS</h1>
   <span class="sync" id="sync"><span class="d"></span><span id="sync-t">conectando…</span></span>
@@ -2059,10 +2071,42 @@ document.getElementById('welcome-ver-ayuda').onclick = ()=>{
    ==================================================== */
 render();
 
-if(window.supabase){
-  sb = window.supabase.createClient(SB_URL, SB_KEY, {realtime:{params:{eventsPerSecond:3}}});
+const GATE_EMAIL = 'cosmosconstructora0@gmail.com';
+
+function startApp(){
+  document.getElementById('gate').hidden = true;
   setSync('');
   loadAll().then(()=>subscribe());
+}
+
+function showGate(){
+  document.getElementById('gate').hidden = false;
+  const err = document.getElementById('gate-err');
+  const btn = document.getElementById('gate-btn');
+  document.getElementById('gate-form').onsubmit = async (e)=>{
+    e.preventDefault();
+    err.textContent = '';
+    const pass = document.getElementById('gate-pass').value.trim();
+    if(!pass){ err.textContent = 'Escribí la clave para entrar.'; return; }
+    btn.disabled = true; btn.textContent = 'Entrando…';
+    const {error} = await sb.auth.signInWithPassword({email: GATE_EMAIL, password: pass});
+    btn.disabled = false; btn.textContent = 'Entrar';
+    if(error){
+      err.textContent = /invalid login/i.test(error.message||'') ? 'Clave incorrecta. Probá de nuevo.' : 'No se pudo entrar. Revisá la conexión e intentá de nuevo.';
+      return;
+    }
+    startApp();
+  };
+  setTimeout(()=>document.getElementById('gate-pass').focus(), 60);
+}
+
+if(window.supabase){
+  sb = window.supabase.createClient(SB_URL, SB_KEY, {realtime:{params:{eventsPerSecond:3}}});
+  sb.auth.onAuthStateChange((evt)=>{ if(evt==='SIGNED_OUT') showGate(); });
+  sb.auth.getSession().then(({data})=>{
+    if(data && data.session) startApp();
+    else showGate();
+  });
 } else {
   setSync('off');
   loadCache(); render();
